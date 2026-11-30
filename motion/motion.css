@@ -1,0 +1,144 @@
+/* Motion system for the Al Rayees homepage. Adds movement only; the resting layout is the approved static page. */
+:root{
+  --logo-mask:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9Ijk1LjMxMDUiIGhlaWdodD0iMTY4LjI3NSIgdmlld0JveD0iMCAwIDk1LjMxMDUgMTY4LjI3NSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IkxvZ28iIGQ9Ik0wLjI3NzIwNSA4OC44NjQ1TDIwLjY2MSA5NC4wNzk3TDIwLjYyNzggMTM0LjI4NkwzMS41NzE4IDE0NS45NjFMMzEuNjMxIDY3LjQ0NThINTQuOTAxNEM1OS42NzMgNjcuNDQ1OCA2My41NTM5IDcxLjMyNjcgNjMuNTUzOSA3Ni4wOTgzQzYzLjU1MzkgNzkuNzEzMSA2MS4yNzM0IDgyLjk3NjcgNTcuODgwNCA4NC4yMjZMNDEuNjUxIDkwLjE4NEg0MS42Mzk5VjkwLjE5MTRMMzkuNzEwNiA5MC44OTc0TDM4LjczODUgMTAwLjM2M0wzOC45MzA3IDEwMC40ODFMMzkuNzczNCAxMDEuMDFMNDEuNjI4OCAxMDIuMTc0TDQxLjcyMTIgMTAyLjIyNkM1NS40MTE0IDEwOS42NzMgNjIuODYyNyAxMTguNDI5IDYwLjQxNTkgMTQxLjE1M0w1OS44OCAxNDYuMTYxTDcxLjM1NjMgMTM0LjMwNFYxMzMuNjAyQzcxLjM1NjMgMTIwLjYwNiA3MC41MzIxIDExMy44OTggNjUuOTUyNiAxMDcuODk2TDgzLjkwNDQgMTEyLjYxMlYxMjAuOTg3QzgzLjkwNDQgMTQxLjAyNyA2Ny42MDExIDE1Ny4zMjcgNDcuNTY0NyAxNTcuMzI3QzI3LjUyODMgMTU3LjMyNyAxMS4yMjUgMTQxLjAyNyAxMS4yMjUgMTIwLjk4N1YxMTAuOUwwLjI3NzIwNSAxMTguMjA0VjEyMC45OTFDMC4yNzcyMDUgMTQ3LjA2MyAyMS40ODkgMTY4LjI3NSA0Ny41NjEgMTY4LjI3NUM3My42MzY4IDE2OC4yNzUgOTQuODQ0OCAxNDcuMDYzIDk0Ljg0NDggMTIwLjk5MVYxMDQuMTc3TDYwLjE1MzUgOTUuMDU1NUw2MS42NTQxIDk0LjUwNDdDNjkuMzM4MiA5MS42ODQ2IDc0LjQ5NzkgODQuMjg4OCA3NC40OTc5IDc2LjEwNTdDNzQuNDk3OSA2NS4yOTg0IDY1LjcwNSA1Ni41MDE4IDU0Ljg5NCA1Ni41MDE4SDIwLjY5NDNMMjAuNjcyMSA4Mi43ODQ1TDExLjIyNSA4MC4zNjczVjQ3LjcyNzNIODMuOTA0NFY5MS40MTExTDk0Ljg1MjIgODQuMTE1MVYzNi43ODMzSDAuMjc3MjA1Vjg4Ljg2NDVaTTgzLjUzMTEgMjguNzc3Nkw5NS4zMTA1IDguNDMwNzRINzEuNzUxOEw2Mi44MTg0IDIwLjIxMDFMNDguMTg5MyAwTDMzLjIwMTggMjAuMjEwMUwyNC42MzA2IDguNDMwNzRIMEwxMS4xNDM3IDI4Ljc3NzZIODMuNTMxMVoiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8wXzcpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfMF83IiB4MT0iLTMyLjkyMDkiIHkxPSIxNi41MzYyIiB4Mj0iMTI4LjIyOCIgeTI9IjE1MS43MzgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iI0M0OTMyOCIvPgo8c3RvcCBvZmZzZXQ9IjAuMTUiIHN0b3AtY29sb3I9IiNGOURFNjciLz4KPHN0b3Agb2Zmc2V0PSIwLjI4NSIgc3RvcC1jb2xvcj0iI0NDOTkzMyIvPgo8c3RvcCBvZmZzZXQ9IjAuNDIyIiBzdG9wLWNvbG9yPSIjRjdERjc3Ii8+CjxzdG9wIG9mZnNldD0iMC41NzUiIHN0b3AtY29sb3I9IiNDQzk5MzMiLz4KPHN0b3Agb2Zmc2V0PSIwLjcwNSIgc3RvcC1jb2xvcj0iI0Y3REY3NyIvPgo8c3RvcCBvZmZzZXQ9IjAuODQxIiBzdG9wLWNvbG9yPSIjRjlERTY3Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M0OTMyOCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=");
+  --e-out:cubic-bezier(.16,1,.3,1);      /* arrivals */
+  --e-io:cubic-bezier(.65,0,.35,1);      /* reveals, apertures */
+  --t1:.18s; --t2:.36s; --t3:.7s;
+
+}
+
+/* ---------- functional states (no motion needed) ---------- */
+.js-on .nav{position:fixed}
+.nav-bar{position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(270deg,#C49328,#F9DE67,#E9C580);transform:scaleX(0);transform-origin:100% 50%}
+.nav.is-solid,.nav.menu-open{background:rgba(10,35,71,.94);border-bottom-color:rgba(255,253,250,.06)}
+.nav.is-hidden{transform:translateY(calc(-100% - 2px));visibility:hidden}
+.dd-wrap{position:relative;display:flex}
+.dd{position:absolute;top:calc(100% + 18px);right:50%;width:248px;margin-right:-124px;padding:10px;background:#0A2347;border:1px solid rgba(233,197,128,.28);border-radius:14px;box-shadow:0 24px 48px rgba(0,8,26,.45);display:flex;flex-direction:column;visibility:hidden;opacity:0}
+.dd::before{content:"";position:absolute;inset:-20px 0 100%}
+.dd-wrap.is-open .dd{visibility:visible;opacity:1}
+.dd-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;font-size:15px;line-height:22px;color:rgba(255,253,250,.82);white-space:nowrap}
+.dd-item i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.dd-item:hover,.dd-item:focus-visible{background:rgba(255,253,250,.07);color:var(--ivory)}
+.dd-wrap .nl .ic{transform-origin:50% 50%}
+.dd-wrap.is-open .nl .ic{transform:rotate(180deg)}
+.menu-panel{max-height:calc(100svh - var(--nav-h));overflow:auto}
+.toast{position:fixed;z-index:80;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,0);max-width:calc(100vw - 32px);padding:14px 22px;border-radius:999px;background:#0A2347;border:1px solid rgba(233,197,128,.5);color:var(--ivory);font-size:15px;line-height:22px;direction:rtl;text-align:center;box-shadow:0 16px 40px rgba(0,8,26,.4);opacity:0;visibility:hidden;pointer-events:none}
+.toast.is-on{opacity:1;visibility:visible}
+.tip-slot{display:none}
+.chip-count{cursor:pointer}
+.chip-count.is-on{border-color:var(--gold-300);background:rgba(233,197,128,.12)}
+.companies :focus-visible,.about :focus-visible,.cta > .wrap > :focus-visible{outline-color:var(--gold-700)}
+.co-card :focus-visible{outline-color:var(--ivory)}
+@media (max-width:640px){
+
+  .tip-slot.is-open{display:block}
+  .presence > .wrap > .tip-slot.is-open{margin-top:-32px}
+  .tip-slot .tip{display:flex;position:static;min-width:0}
+  .tip-slot .tip small{white-space:normal}
+  .op-pin::after{content:"";position:absolute;inset:-5px}
+}
+/* stacking cards: plain CSS sticky, the page keeps scrolling natively */
+.cards.stack .card-slot{position:sticky;top:var(--t,20px);transform-origin:50% 0}
+.co-card{position:relative}
+.co-dim{position:absolute;inset:0;border-radius:inherit;background:#050B16;opacity:0;pointer-events:none;z-index:3}
+.co-glare{position:absolute;z-index:2;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-28),transparent);opacity:0;pointer-events:none}
+
+/* ---------- pieces created by motion.js ---------- */
+.hero-scene{position:absolute;inset:0;overflow:hidden}
+.lit{overflow:hidden;opacity:1;pointer-events:none;clip-path:polygon(40.24% 1.6%,47.7% 15.8%,47.8% 26.5%,51.5% 48%,51.5% 96%,31% 96%,31% 27%,34.9% 20%,35.8% 10.8%)}
+.lit-up,.lit-spot,.lit-in{position:absolute}
+.lit-up{inset:0;overflow:hidden;opacity:0;-webkit-mask:linear-gradient(to top,#000 var(--l,0%),transparent calc(var(--l,0%) + 24%));mask:linear-gradient(to top,#000 var(--l,0%),transparent calc(var(--l,0%) + 24%))}
+.lit-spot{left:0;top:0;width:460px;height:460px;overflow:hidden;opacity:0;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+.lit-in{left:0;top:0;width:100%;height:100%;max-width:none;filter:brightness(1.6) contrast(1.1) saturate(.9)}
+.lit-spot .lit-in{filter:brightness(2.05) contrast(1.12) saturate(.95)}
+.hero-mark .shine{position:absolute;left:34.03%;top:21.82%;width:31.925%;height:56.365%;overflow:hidden;-webkit-mask:var(--logo-mask) 50%/100% 100% no-repeat;mask:var(--logo-mask) 50%/100% 100% no-repeat}
+.hero-mark .shine::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);transform:translateX(var(--shine,-80%))}
+.hero .wrap{perspective:1100px}
+.w{display:inline-block;clip-path:inset(-24% -14% -26% -14%)}
+.w > span{display:inline-block}
+.stat-rule{position:absolute;top:0;bottom:0;right:-1px;width:1px;background:rgba(255,253,250,.12);transform-origin:50% 0}
+.m-on .stat{position:relative}
+.m-on .stats-row{position:relative}
+.stats-line{position:absolute;left:0;right:0;top:-2px;height:2px;background:rgba(255,253,250,.12);transform-origin:100% 50%}
+.m-on .stats-row{border-top-color:transparent}
+@media (min-width:1025px){.m-on .stat + .stat{border-inline-start-color:transparent}}
+@media (max-width:1024px){.stat-rule{display:none}}
+.photo > img{width:100%;height:100%;object-fit:cover}
+.media .photo{overflow:hidden}
+.route-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route-svg .ship{fill:#F9DE67;filter:drop-shadow(0 0 5px rgba(249,222,103,.9))}
+.panel-glow{position:absolute;left:-320px;top:-320px;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(92,150,235,.38),transparent);opacity:0;pointer-events:none}
+.tab-pill{position:absolute;z-index:0;left:0;top:0;border-radius:999px;background:var(--navy-800);pointer-events:none}
+.m-on .tabs{position:relative}
+.m-on .tab > *{position:relative;z-index:1}
+.m-on .tab.is-active{background:transparent;border-color:transparent}
+.nav-ind{position:absolute;bottom:0;left:0;width:20px;height:2px;border-radius:1px;background:var(--gold-300)}
+.m-on .links{position:relative}
+.m-on .nl.is-active i,.m-on .nl:hover i{background:transparent}
+
+/* values driven by motion.js; every default equals the static design */
+.co-visual .co-photo{transform:translate(var(--dx,0px),var(--dy,0px)) scale(calc(var(--z,1) * var(--k,1)))}
+.panel-decor span{transform:rotate(45deg) scale(var(--s,1))}
+.m-on .highlight{position:relative;border-inline-start-color:transparent}
+.m-on .highlight::before{content:"";position:absolute;right:-3px;top:0;bottom:0;width:3px;background:var(--gold-300);transform:scaleY(var(--bar,1));transform-origin:50% 0}
+
+/* ---------- transitions: only when the visitor accepts motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .nav{transition:background var(--t2) ease,transform .5s var(--e-out),visibility 0s}
+  .nav.is-hidden{transition:background var(--t2) ease,transform .45s var(--e-io),visibility 0s .45s}
+  .nl,.f-link,.f-legal a,.dd-item{transition:color var(--t1) ease,background var(--t1) ease}
+  .nl .ic{transition:transform var(--t2) var(--e-out)}
+  .dd{transform:translateY(-8px) scaleY(.96);transform-origin:50% 0;transition:opacity var(--t1) ease,transform var(--t2) var(--e-out),visibility 0s var(--t1)}
+  .dd-wrap.is-open .dd{transform:none;transition:opacity var(--t1) ease,transform var(--t2) var(--e-out),visibility 0s}
+  .dd-item{opacity:0;transform:translateX(10px);transition:opacity var(--t2) ease,transform var(--t2) var(--e-out),background var(--t1) ease,color var(--t1) ease}
+  .dd-wrap.is-open .dd-item{opacity:1;transform:none;transition-delay:calc(var(--n,0) * 35ms),calc(var(--n,0) * 35ms),0s,0s}
+  .dd-item i{transition:transform var(--t2) var(--e-out)} .dd-item:hover i{transform:scale(1.5)}
+  .toast{transform:translate(-50%,16px);transition:opacity var(--t2) ease,transform var(--t2) var(--e-out),visibility 0s var(--t2)}
+  .toast.is-on{transform:translate(-50%,0);transition:opacity var(--t2) ease,transform var(--t2) var(--e-out),visibility 0s}
+  .menu-panel.is-open{animation:menuIn .42s var(--e-out)}
+  .menu-panel.is-open a{animation:menuItem .5s var(--e-out) both}
+  .menu-panel a:nth-child(2){animation-delay:.05s}.menu-panel a:nth-child(3){animation-delay:.1s}.menu-panel a:nth-child(4){animation-delay:.15s}.menu-panel a:nth-child(5){animation-delay:.2s}
+  .menu-btn .ic path{transform-box:view-box;transform-origin:12px 12px;transition:transform var(--t2) var(--e-out),opacity var(--t1) ease}
+
+  /* buttons: a light sheet slides in from the reading side, arrow leads, press compresses */
+  .btn-gold,.btn-ghost,.btn-navy,.btn-line,.btn-nav,.co-cta{position:relative;overflow:hidden;isolation:isolate}
+  .btn-gold::before,.btn-ghost::before,.btn-navy::before,.btn-line::before,.btn-nav::before,.co-cta::before{content:"";position:absolute;inset:-1px;z-index:-1;transform:translateX(130%) skewX(-12deg) scaleX(1.25);transition:transform .55s var(--e-out)}
+  .btn-gold::before,.btn-nav::before{background:#F6DB9F} .co-cta::before{background:rgba(255,255,255,.26)}
+  .btn-ghost::before{background:rgba(233,197,128,.16)} .btn-line::before{background:rgba(255,253,250,.12)} .btn-navy::before{background:#174FA3}
+  .btn-gold .ic,.btn-navy .ic,.co-cta .ic,.btn-line .ic,.link-gold .ic{transition:transform .5s var(--e-out)}
+  .btn-gold,.btn-ghost,.btn-navy,.btn-line,.btn-nav,.co-cta{scale:1;transition:scale .3s var(--e-out)}
+  .btn-gold:active,.btn-ghost:active,.btn-navy:active,.btn-line:active,.btn-nav:active,.co-cta:active,.tab:active,.lang:active,.menu-btn:active,.to-top:active{scale:.965}
+  .tab,.lang,.menu-btn,.to-top{scale:1;transition:scale .3s var(--e-out),color var(--t2) ease,border-color var(--t2) ease,background var(--t2) ease}
+  .dots button{transition:width .45s var(--e-out),background var(--t2) ease}
+  .btn-gold:focus-visible::before,.btn-ghost:focus-visible::before,.btn-navy:focus-visible::before,.btn-line:focus-visible::before,.btn-nav:focus-visible::before,.co-cta:focus-visible::before{transform:translateX(0) skewX(-12deg) scaleX(1.25)}
+  @media (hover:hover){
+    .btn-gold:hover::before,.btn-ghost:hover::before,.btn-navy:hover::before,.btn-line:hover::before,.btn-nav:hover::before,.co-cta:hover::before{transform:translateX(0) skewX(-12deg) scaleX(1.25)}
+    .btn-gold:hover .ic,.btn-navy:hover .ic,.co-cta:hover .ic{transform:translateX(-6px)}
+    .btn-line:hover .ic{transform:scale(1.14)} .link-gold:hover .ic{transform:translateY(3px)}
+    .to-top .ic{transition:transform .45s var(--e-out)} .to-top:hover .ic{transform:translateY(-4px)}
+    .lang:hover{background:rgba(255,253,250,.1);border-color:var(--gold-300)}
+    .f-col .f-link{background:linear-gradient(var(--gold-300),var(--gold-300)) 100% 100%/0 1px no-repeat;transition:background-size .5s var(--e-out),color var(--t1) ease}
+    .f-col .f-link:hover{background-size:100% 1px}
+    .vcard{transition:translate .5s var(--e-out),box-shadow .5s ease} .vcard:hover{translate:0 -6px;box-shadow:0 22px 44px rgba(14,47,97,.14)}
+    .vcard .ibox{transition:transform .6s var(--e-out)} .vcard:hover .ibox{transform:rotateY(180deg) scaleX(-1)}
+    .pillar .ibox{transition:background var(--t2) ease} .pillar:hover .ibox{background:var(--blue-500)}
+    .co-photo{transition:scale 1.1s var(--e-out)} .co-card:hover .co-photo{scale:1.045}
+  }
+  .chip-count{transition:border-color var(--t2) ease,background var(--t2) ease}
+  .op-pin .dot{transition:transform var(--t2) var(--e-out),background var(--t1) ease} .op-pin.is-on .dot{transform:scale(1.35)}
+  .in-view .op-pin .ring{animation:ping 3s var(--e-out) infinite;animation-delay:calc(var(--n,0) * .28s)}
+  .op-pin.is-on .ring{background:rgba(233,197,128,.38)}
+  .tip-slot.is-open .tip{animation:menuIn .42s var(--e-out)}
+
+  /* first paint: hide only hero pieces, with a timed release in case scripts never run */
+  .m-pre .hero-content > *,.m-pre .hero-mark{opacity:0;animation:release 0s 2.4s forwards}
+}
+.menu-open .menu-btn .ic path:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open .menu-btn .ic path:nth-child(2){opacity:0}
+.menu-open .menu-btn .ic path:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.menu-btn .ic path{transform-box:view-box;transform-origin:12px 12px}}
+@keyframes release{to{opacity:1}}
+@keyframes menuIn{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
+@keyframes menuItem{from{opacity:0;translate:18px 0}to{opacity:1;translate:0 0}}
+@keyframes ping{0%{transform:scale(1);opacity:1}40%{transform:scale(1.55);opacity:0}41%,60%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.menu-panel .btn-nav{color:var(--navy-700)}

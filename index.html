@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al Rayees Group Homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: Figma frame "Home — v2 (AR)" at 1440px — 1184px content column (128px side margins), Arabic RTL, bands alternate navy / sand / ivory.
+   Single committed brand look (navy + gold), so no light/dark switching. */
+:root{
+  color-scheme: light;
+  --navy-900:#0A2347; --navy-800:#0E2F61; --navy-700:#10346B; --blue-500:#174FA3;
+  --gold-300:#E9C580; --gold-500:#C49328; --gold-700:#8A6516;
+  --ivory:#FFFDFA; --mist:#DCE0E4; --ink:#0B1A30; --sand:#F6F2EA; --night:#071A36;
+  --font:'Alexandria','Segoe UI',Tahoma,Arial,sans-serif;
+  --gut-l:max(16px, min(64px, 4.4444vw), env(safe-area-inset-left, 0px));
+  --gut-r:max(16px, min(64px, 4.4444vw), env(safe-area-inset-right, 0px));
+  --nav-h:88px;
+  --stack-top:166px; --peek:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy-900);color:var(--ivory);font-family:var(--font);font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy-900)}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+.ic{flex:none;display:block}
+:focus-visible{outline:2px solid var(--gold-300);outline-offset:3px;border-radius:6px}
+#site{direction:rtl;position:relative}
+.wrap{width:100%;max-width:calc(1184px + var(--gut-l) + var(--gut-r));margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.band{padding-block:128px}
+
+/* shared heading pieces */
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;font-weight:600}
+.eyebrow::before{content:"";width:32px;height:2px;background:currentColor;flex:none}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:64px}
+.sec-title{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.sec-title h2{font-weight:700;text-wrap:balance}
+.sec-lead{font-size:16px;line-height:30px;min-width:0}
+
+/* ================= NAV ================= */
+.nav{position:absolute;top:0;left:0;right:0;z-index:50;height:var(--nav-h);
+  background:rgba(10,35,71,.35);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border-bottom:1px solid rgba(255,253,250,.1)}
+.nav-wrap{height:100%;max-width:calc(1312px + var(--gut-l) + var(--gut-r));margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:24.92px;height:44px}
+.wordmark{display:flex;flex-direction:column;align-items:flex-start;white-space:nowrap}
+.wordmark b{font-size:19px;line-height:26px;font-weight:700;color:var(--ivory)}
+.wordmark span{font-size:12px;line-height:18px;color:var(--gold-300)}
+.links{display:flex;align-items:center;gap:40px}
+.nl{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px;font-size:16px;font-weight:500;color:rgba(220,224,228,.85)}
+.nl .lbl{display:flex;align-items:center;gap:6px}
+.nl i{width:20px;height:2px;border-radius:1px;background:transparent}
+.nl:hover{color:var(--ivory)} .nl:hover i{background:rgba(233,197,128,.5)}
+.nl.is-active{color:var(--ivory);font-weight:600} .nl.is-active i{background:var(--gold-300)}
+.actions{display:flex;align-items:center;gap:12px}
+.btn-nav{background:var(--gold-300);color:var(--navy-700);font-size:15px;font-weight:600;padding:12px 22px;border-radius:6px;white-space:nowrap}
+.lang{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,253,250,.3);border-radius:6px;font-size:14px;font-weight:500;color:var(--ivory)}
+.menu-btn{display:none;width:44px;height:44px;place-items:center;border:1px solid rgba(255,253,250,.3);border-radius:6px;color:var(--ivory)}
+.menu-panel{display:none}
+
+/* ================= HERO ================= */
+.hero{--v:calc(max(100svh, 640px) / 1024);--u:clamp(.625px, var(--v), 1.2px);position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--navy-900)}
+.hero-bg{--s:calc((max(100svh, 640px) + 4px) / 1028);--x:min(0px, 26.944% - 755 * var(--s));position:absolute;left:var(--x);top:-4px;width:calc(1834 * var(--s));height:calc(1028 * var(--s));max-width:none}
+.hero-bg.mirror{left:calc(var(--x) + 1834 * var(--s) - 1px);transform:scaleX(-1)}
+.hero-fade{position:absolute;left:0;right:0;top:70.703%;height:29.297%;background:linear-gradient(180deg,rgba(10,35,71,0) 0%,rgba(10,35,71,.55) 55%,#0A2347 100%)}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(-89.456deg,rgba(14,47,97,1.0000) 0.34%,rgba(15,50,102,0.9167) 12.44%,rgba(16,52,108,0.8333) 24.55%,rgba(16,55,114,0.7500) 36.66%,rgba(17,58,119,0.6667) 48.76%,rgba(18,60,124,0.5833) 60.87%,rgba(18,63,130,0.5000) 72.98%,rgba(19,66,136,0.4167) 85.08%,rgba(20,68,141,0.3333) 97.19%,rgba(21,71,146,0.2500) 109.30%,rgba(22,74,152,0.1667) 121.41%,rgba(22,76,158,0.0833) 133.51%,rgba(23,79,163,0.0000) 145.62%)}
+.hero .wrap{position:relative;height:100%}
+.hero-mark{position:absolute;right:calc(var(--gut-r) + 4px);top:calc(180.4 * var(--v));width:calc(298.545 * var(--u));height:calc(298.545 * var(--u))}
+.hero-mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-mark polygon{fill:none;stroke:#E9C580;stroke-width:.694}
+.hero-mark img{position:absolute;left:34.03%;top:21.82%;width:31.925%;height:56.365%;max-width:none}
+.hero-content{position:absolute;right:calc(var(--gut-r) + 4px);top:calc(507 * var(--v));width:max(470px, 640 * var(--u));display:flex;flex-direction:column;align-items:flex-start}
+.hero h1{font-size:calc(80 * var(--u));line-height:calc(108 * var(--u));font-weight:700;color:var(--ivory);white-space:nowrap}
+.hero-sub{margin-top:calc(8 * var(--u));padding-top:calc(8.8 * var(--u));font-size:calc(32.8 * var(--u));line-height:calc(50 * var(--u));font-weight:600;color:var(--gold-300)}
+.hero-lead{margin:calc(21.6 * var(--u)) 0 calc(36.8 * var(--u));width:calc(31 * max(15px, 16 * var(--u)));max-width:100%;font-size:max(15px, 16 * var(--u));line-height:1.95;color:var(--mist)}
+.hero-actions{display:flex;gap:14px;align-items:center}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:12px 22px;border-radius:5.2px;background:var(--gold-300);color:var(--navy-700);font-size:17px;line-height:24px;font-weight:600;white-space:nowrap}
+.btn-gold.wide{min-width:262px}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid rgba(233,197,128,.6);border-radius:5.2px;color:var(--ivory);font-size:17px;line-height:24px;font-weight:600;white-space:nowrap}
+.btn-ghost:hover{background:rgba(233,197,128,.1);border-color:var(--gold-300)}
+
+/* ================= STATS ================= */
+.stats{background:var(--navy-900);padding-block:112px}
+.stats .wrap{display:flex;flex-direction:column;gap:56px}
+.stats .eyebrow{color:var(--gold-300)}
+.stats h2{font-size:40px;line-height:60px;color:var(--ivory)}
+.stats .sec-lead{width:420px;color:rgba(220,224,228,.8)}
+.stats-row{display:flex;border-top:2px solid rgba(255,253,250,.12);padding-top:48px}
+.stat{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 40px;white-space:nowrap}
+.stat + .stat{border-inline-start:1px solid rgba(255,253,250,.12)}
+.stat-n{font-size:72px;line-height:84px;font-weight:700;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(90deg,#C49328 0%,#F9DE67 35%,#E9C580 65%,#C49328 100%);unicode-bidi:isolate}
+.stat-l{font-size:18px;line-height:28px;font-weight:600;color:var(--ivory)}
+.stat-c{font-size:14px;line-height:22px;color:rgba(220,224,228,.65)}
+
+/* ================= COMPANIES ================= */
+.companies{background:var(--sand);color:var(--navy-800)}
+.companies > .wrap{display:flex;flex-direction:column;gap:56px}
+.companies .eyebrow{color:var(--gold-700)}
+.companies h2{font-size:48px;line-height:68px;color:var(--navy-800)}
+.companies .sec-lead{width:400px;color:rgba(11,26,48,.7)}
+.tabs-bar{align-self:flex-start;max-width:100%}
+.tabs{display:flex;gap:10px;align-items:center;padding:0;border-radius:999px}
+.tab{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-inline-end:18px;border:1px solid rgba(14,47,97,.18);border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--navy-800);white-space:nowrap}
+.tab:hover{border-color:rgba(14,47,97,.45)}
+.tab-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+.tab.is-active{background:var(--navy-800);border-color:var(--navy-800);color:var(--ivory)}
+.cards{display:flex;flex-direction:column;gap:32px}
+.co-card{display:flex;height:560px;padding:16px;border-radius:24px;background:var(--base);box-shadow:0 -8px 32px rgba(10,20,41,.18);color:var(--ivory);transform-origin:50% 0;overflow:hidden}
+.co-visual{position:relative;flex:none;width:500px;height:528px;border-radius:16px;overflow:hidden;background:linear-gradient(133.44deg,var(--accent-28) 14.286%,var(--base) 85.714%)}
+.co-visual .co-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.co-shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--base-0) 55%,var(--base-70) 100%)}
+.co-visual .co-index{position:absolute;inset:auto;left:31.42px;top:24.66px;overflow:visible}
+.co-content{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:32px 40px 24px}
+.co-top{display:flex;flex-direction:column;gap:20px}
+.co-meta{display:flex;justify-content:space-between;align-items:center}
+.co-pill{background:var(--accent-14);color:var(--accent);font-size:13px;line-height:20px;font-weight:500;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.co-count{font-size:13px;line-height:20px;font-weight:500;letter-spacing:1px;color:rgba(255,253,250,.5)}
+.co-name{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.co-name h3{font-size:44px;line-height:60px;font-weight:700;color:var(--ivory)}
+.co-en{font-size:12px;line-height:18px;font-weight:600;letter-spacing:2.5px;margin-right:-2.5px;color:var(--accent)}
+.co-desc{font-size:17px;line-height:30px;color:rgba(255,253,250,.72);max-width:62ch}
+.co-bottom{display:flex;flex-direction:column;gap:24px}
+.co-facts{display:flex;border-top:1px solid rgba(255,253,250,.12);padding-top:24px}
+.fact{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap}
+.fact-v{font-size:28px;line-height:40px;font-weight:700;color:var(--accent)}
+.fact-l{font-size:13px;line-height:20px;color:rgba(255,253,250,.6)}
+.co-foot{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.co-where{display:flex;align-items:center;gap:8px;font-size:14px;line-height:22px;color:rgba(255,253,250,.7)}
+.co-where .ic{color:var(--accent)}
+.co-cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--base);font-size:15px;line-height:22px;font-weight:600;padding:12px 20px;border-radius:8px;white-space:nowrap}
+.carousel-ui{display:none}
+
+/* ================= ABOUT ================= */
+.about{background:var(--ivory);color:var(--navy-800)}
+.about > .wrap{display:flex;flex-direction:column;gap:96px}
+.intro{display:flex;align-items:center;gap:96px}
+.about-content{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.about .eyebrow{color:var(--gold-700)}
+.about h2{font-size:52px;line-height:72px;color:var(--navy-800)}
+.about-lead{font-size:18px;line-height:34px;color:rgba(11,26,48,.78)}
+.highlight{border-inline-start:3px solid var(--gold-300);padding-inline-start:20px;padding-block:4px;font-size:20px;line-height:34px;font-weight:600;color:var(--navy-800);align-self:stretch}
+.pillars{display:flex;flex-direction:column;gap:20px;padding-top:8px}
+.pillar{display:flex;align-items:center;gap:18px}
+.ibox{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--navy-800);color:var(--gold-300)}
+.ibox.lg{width:52px;height:52px}
+.pillar .ptxt{display:flex;flex-direction:column;gap:2px}
+.pillar b{display:block;font-size:17px;line-height:26px;font-weight:600;color:var(--navy-800)}
+.pillar .ptxt span{display:block;font-size:14px;line-height:22px;color:rgba(11,26,48,.65)}
+.about-actions{display:flex;align-items:center;gap:24px;padding-top:12px}
+.btn-navy{display:inline-flex;align-items:center;gap:10px;background:var(--navy-800);color:var(--ivory);font-size:15px;line-height:22px;font-weight:600;padding:14px 24px;border-radius:8px;white-space:nowrap}
+.btn-navy .ic{color:var(--gold-300)}
+.link-gold{display:inline-flex;align-items:center;gap:8px;color:var(--gold-700);font-size:15px;line-height:22px;font-weight:600;white-space:nowrap}
+.link-gold:hover{text-decoration:underline;text-underline-offset:5px}
+.media{position:relative;flex:none;width:584px;max-width:100%;aspect-ratio:584/680;direction:ltr}
+.media .frame{position:absolute;left:10.959%;top:8.824%;width:89.041%;height:91.176%;border:1.5px solid rgba(233,197,128,.9);border-radius:14px}
+.media .photo,.media .tint{position:absolute;left:0;top:0;width:89.041%;height:91.176%;border-radius:14px}
+.media .photo{object-fit:cover}
+.media .tint{background:linear-gradient(180deg,rgba(10,35,71,0) 55%,rgba(10,35,71,.55) 100%)}
+.lic{position:absolute;left:45.205%;bottom:0;width:320px;max-width:54.795%;direction:rtl;background:var(--navy-900);border-top:3px solid var(--gold-300);border-radius:12px;padding:28px;box-shadow:0 24px 48px rgba(10,26,51,.25);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.lic small{font-size:13px;line-height:20px;font-weight:600;color:var(--gold-300)}
+.lic b{font-size:19px;line-height:30px;font-weight:700;color:var(--ivory)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;direction:ltr;align-self:stretch}
+.chips > *{direction:rtl}
+.lic .chips span{border:1px solid rgba(233,197,128,.45);border-radius:999px;padding:5px 12px;font-size:12px;line-height:18px;font-weight:500;color:rgba(255,253,250,.9);white-space:nowrap}
+.vmv{display:flex;gap:24px;align-items:stretch}
+.vcard{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:36px;border-radius:16px;background:var(--sand)}
+.vtop{display:flex;justify-content:space-between;align-items:center;align-self:stretch}
+.vnum{font-size:14px;line-height:20px;font-weight:500;color:rgba(14,47,97,.4)}
+.vcard h3{font-size:24px;line-height:36px;font-weight:700;color:var(--navy-800)}
+.vcard p{font-size:16px;line-height:30px;color:rgba(11,26,48,.72)}
+.vcard.dark{background:var(--navy-800)}
+.vcard.dark h3{color:var(--ivory)} .vcard.dark p{color:rgba(220,224,228,.85)} .vcard.dark .vnum{color:rgba(255,253,250,.45)}
+.vcard.dark .ibox{background:var(--gold-300);color:var(--navy-900)}
+.vchips span{background:var(--ivory);border:1px solid rgba(14,47,97,.15);border-radius:999px;padding:7px 14px;font-size:14px;line-height:20px;font-weight:500;color:var(--navy-800);white-space:nowrap}
+
+/* ================= PRESENCE ================= */
+.presence{background:var(--navy-900)}
+.presence > .wrap{display:flex;flex-direction:column;gap:56px}
+.presence .eyebrow{color:var(--gold-300)}
+.presence h2{font-size:40px;line-height:56px;color:var(--ivory)}
+.presence .sec-lead{width:360px;color:rgba(220,224,228,.8)}
+.map{position:relative;width:100%;aspect-ratio:1184/616;direction:ltr}
+.map-land{position:absolute;inset:0;width:100%;height:100%}
+.exp-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(255,253,250,.85);transform:translate(-50%,-50%)}
+.op-pin{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);z-index:2}
+.op-pin .ring{position:absolute;inset:0;border-radius:50%;background:rgba(233,197,128,.2)}
+.op-pin .dot{position:absolute;left:9px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--gold-300);border:2px solid var(--navy-900)}
+.op-pin:hover .dot,.op-pin.is-on .dot{background:#F9DE67}
+.map-label{position:absolute;direction:rtl;background:var(--navy-800);border:1px solid rgba(233,197,128,.5);border-radius:999px;padding:6px 12px;font-size:13px;line-height:20px;font-weight:500;color:var(--ivory);white-space:nowrap;pointer-events:none}
+.tip{position:absolute;z-index:3;direction:rtl;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 20px;min-width:220px;background:var(--navy-800);border:1px solid rgba(233,197,128,.6);border-radius:12px;box-shadow:0 16px 32px rgba(0,8,26,.45);pointer-events:none}
+.tip b{font-size:16px;line-height:24px;font-weight:700;color:var(--ivory)}
+.tip small{font-size:12px;line-height:18px;color:rgba(220,224,228,.7);white-space:nowrap}
+.tip .co{display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;font-weight:500;color:var(--ivory);white-space:nowrap}
+.tip .co i{width:8px;height:8px;border-radius:50%;flex:none}
+.tip-line{position:absolute;z-index:2;width:1px;background:rgba(233,197,128,.7);transform:translateX(-.5px);pointer-events:none}
+.tip.is-hidden,.tip-line.is-hidden{opacity:0}
+.lists{display:flex;justify-content:space-between;gap:40px;border-top:1px solid rgba(255,253,250,.12);padding-top:40px}
+.list{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0}
+.list-head{display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px;font-weight:600;color:var(--ivory)}
+.list-head i{width:10px;height:10px;border-radius:50%}
+.list .chips{width:540px;max-width:100%}
+.chip{border:1px solid rgba(255,253,250,.18);border-radius:999px;padding:7px 14px;font-size:14px;line-height:20px;font-weight:500;color:rgba(255,253,250,.9);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.chip-count{padding-left:8px;padding-right:14px}
+.chip-count b{width:22px;height:22px;border-radius:50%;background:var(--gold-300);color:var(--navy-900);font-size:11px;line-height:14px;font-weight:700;display:grid;place-items:center}
+
+/* ================= CTA ================= */
+.cta{background:var(--sand);padding-block:112px}
+.panel{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(90deg,#164A99 0%,#0E2F61 100%);padding-block:72px;padding-inline:80px 72px;display:flex;justify-content:flex-start}
+.panel-decor{position:absolute;inset:0;direction:ltr;pointer-events:none}
+.panel-decor img{position:absolute;left:40px;top:78px;width:317.18px;height:560px;max-width:none}
+.panel-decor span{position:absolute;border:1.25px solid rgba(233,197,128,.25);transform:rotate(45deg)}
+.panel-decor .d1{width:620px;height:620px;left:-111.4px;top:48px}
+.panel-decor .d2{width:520px;height:520px;left:-61.4px;top:98px}
+.cta-content{position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.cta .eyebrow{color:var(--gold-300)}
+.cta h2{font-size:44px;line-height:64px;font-weight:700;color:var(--ivory)}
+.cta p{width:520px;max-width:100%;font-size:17px;line-height:30px;color:rgba(220,224,228,.85)}
+.cta-actions{display:flex;gap:12px;align-items:center;padding-top:12px;flex-wrap:wrap}
+.cta .btn-gold{border-radius:8px;padding:14px 26px;font-size:16px}
+.cta .btn-gold .ic{color:var(--navy-700)}
+.btn-line{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid rgba(255,253,250,.4);border-radius:8px;font-size:16px;line-height:24px;font-weight:600;color:var(--ivory);white-space:nowrap}
+.btn-line:hover{background:rgba(255,253,250,.08)}
+
+/* ================= FOOTER ================= */
+.footer{background:var(--night);padding-top:96px;padding-bottom:40px}
+.footer > .wrap{display:flex;flex-direction:column;gap:56px}
+.f-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.f-brand{width:360px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.f-logo{display:flex;align-items:center;gap:14px}
+.f-logo img{width:31.72px;height:56px}
+.f-logo b{display:block;font-size:22px;line-height:30px;font-weight:700;color:var(--ivory)}
+.f-logo span{display:block;font-size:13px;line-height:20px;color:var(--gold-300)}
+.f-tag{font-size:15px;line-height:28px;color:rgba(220,224,228,.7)}
+.f-col{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.f-col h4{margin:0;font-size:15px;line-height:22px;font-weight:600;color:var(--gold-300)}
+.f-link{display:flex;align-items:center;gap:10px;font-size:15px;line-height:24px;color:rgba(255,253,250,.75);white-space:nowrap}
+.f-link:hover{color:var(--ivory)}
+.f-link .ic{color:var(--gold-300)}
+.f-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.f-bar{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid rgba(255,253,250,.1);padding-top:28px;font-size:14px;line-height:20px;color:rgba(255,253,250,.55)}
+.f-legal{display:flex;align-items:center;gap:24px}
+.f-legal .en{font-weight:500;color:rgba(255,253,250,.8)}
+.to-top{width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,197,128,.5);display:grid;place-items:center;color:var(--gold-300)}
+.to-top:hover{background:rgba(233,197,128,.12)}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1200px){
+  .band{padding-block:104px}
+  .intro{gap:56px}
+  .media{width:min(584px,46%)}
+  .stat{padding-inline:24px}
+}
+@media (max-width: 1024px){
+  .links,.nav .btn-nav{display:none}
+  .menu-btn{display:grid}
+  .menu-panel{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:rgba(10,35,71,.97);border-bottom:2px solid rgba(255,253,250,.1);padding:8px var(--gut-r) 20px var(--gut-l)}
+  .menu-panel.is-open{display:flex;flex-direction:column}
+  .menu-panel a{padding:14px 4px;border-bottom:1px solid rgba(255,253,250,.08);font-size:17px;color:var(--ivory)}
+  .menu-panel .btn-nav{display:block;text-align:center;margin-top:16px;border:0}
+  .band{padding-block:80px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:18px}
+  .sec-head .sec-lead{width:auto;max-width:560px}
+  .hero{height:auto;min-height:100vh;min-height:100svh;padding-top:calc(var(--nav-h) + 24px);padding-bottom:40px;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero-bg{left:0;width:100%;height:100%;top:0;object-fit:cover;object-position:34% 0}
+  .hero-bg.mirror{display:none}
+  .hero-grad{background:linear-gradient(0deg,rgba(14,47,97,.92) 30%,rgba(14,47,97,.55) 100%)}
+  .hero-fade{top:auto;bottom:0}
+  .hero .wrap{height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+  .hero-mark{position:relative;right:auto;top:auto;width:min(180px,24svh);height:min(180px,24svh)}
+  .hero-content{position:relative;right:auto;top:auto;width:100%;min-width:0}
+  .hero h1{font-size:clamp(34px,11vw,72px);line-height:1.3}
+  .hero-sub{font-size:clamp(22px,5.4vw,30px);line-height:1.5}
+  .hero-lead{margin:6px 0 20px}
+  .hero-actions{flex-wrap:wrap}
+  .btn-gold.wide{min-width:0}
+  .stats{padding-block:80px}
+  .stats h2{font-size:clamp(28px,6vw,40px);line-height:1.45}
+  .stats-row{display:grid;grid-template-columns:1fr 1fr;padding-top:24px}
+  .stat{padding:20px 16px;white-space:normal}
+  .stat + .stat{border-inline-start:0}
+  .stat:nth-child(even){border-inline-start:1px solid rgba(255,253,250,.12)}
+  .stat:nth-child(n+3){border-top:1px solid rgba(255,253,250,.12)}
+  .stat-n{font-size:clamp(44px,12vw,64px);line-height:1.2}
+  .companies h2{font-size:clamp(30px,7vw,48px);line-height:1.4}
+  .companies > .wrap{gap:32px}
+  .tabs-bar{align-self:stretch}
+  .tabs{overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .tabs::-webkit-scrollbar{display:none}
+  .cards{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;margin-left:calc(-1 * var(--gut-l));margin-right:calc(-1 * var(--gut-r));padding-left:var(--gut-l);padding-right:var(--gut-r);scroll-padding-inline:var(--gut-r)}
+  .cards::-webkit-scrollbar{display:none}
+  .card-slot{flex:0 0 min(88%,560px);scroll-snap-align:start;display:flex}
+  .co-card{flex:1;flex-direction:column-reverse;height:auto;padding:12px}
+  .co-visual{width:100%;height:230px}
+  .co-visual .co-index{left:18px;top:16px;transform:scale(.62);transform-origin:0 0}
+  .co-content{padding:20px 8px 8px;gap:22px}
+  .co-name h3{font-size:30px;line-height:42px}
+  .co-desc{font-size:16px;line-height:28px}
+  .fact-v{font-size:22px;line-height:32px}
+  .fact{white-space:normal}
+  .co-foot{flex-direction:column-reverse;align-items:stretch}
+  .co-cta{justify-content:center}
+  .carousel-ui{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .dots{display:flex;gap:8px}
+  .dots button{width:8px;height:8px;border-radius:999px;background:rgba(14,47,97,.2)}
+  .dots button.is-active{width:26px;background:var(--navy-800)}
+  .car-count{font-size:14px;font-weight:600;color:var(--navy-800);letter-spacing:1px}
+  .intro{flex-direction:column;align-items:stretch;gap:48px}
+  .about h2{font-size:clamp(34px,8vw,52px);line-height:1.4}
+  .media{align-self:center;width:min(584px,100%)}
+  .about-content{flex:none}
+  .about-actions,.f-legal{flex-wrap:wrap}
+  .vmv{flex-direction:column}
+  .presence h2{font-size:clamp(28px,6vw,40px);line-height:1.45}
+  .lists{flex-direction:column}
+  .list .chips{width:auto}
+  .cta{padding-block:72px}
+  .panel{padding:48px 28px}
+  .panel-decor{opacity:.6}
+  .cta h2{font-size:clamp(28px,6.5vw,44px);line-height:1.45}
+  .f-top{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}
+  .f-brand{grid-column:1 / -1;width:auto}
+  .f-bar{flex-direction:column-reverse;align-items:flex-start}
+  .f-legal{flex-wrap:wrap;gap:16px 20px}
+}
+@media (max-width: 640px){
+  .map-label,.tip,.tip-line{display:none}
+  .op-pin{width:22px;height:22px}
+  .op-pin .dot{left:6px;top:6px;width:10px;height:10px}
+  .exp-dot{width:6px;height:6px}
+  .lic{padding:18px;gap:8px;width:68%;max-width:68%;left:32%}
+  .hero-actions{gap:10px}
+  .hero .btn-gold,.hero .btn-ghost{padding-inline:16px;font-size:15px}
+  .cta h2 br,.about h2 br{display:inline}
+  .f-bar{gap:20px}
+  .lic b{font-size:16px;line-height:24px}
+  .f-top{grid-template-columns:1fr}
+  .vcard{padding:28px}
+}
+</style>
+<link rel="stylesheet" href="motion/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("m-pre")</script>
+</head>
+<body>
+
+
+<div id="site">
+
+<nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+  <div class="nav-wrap">
+    <a class="brand" href="#top" aria-label="مجموعة الريس — الرئيسية">
+      <img src="assets/svg/logo-mark-nav.svg" alt="" width="25" height="44">
+      <span class="wordmark"><b>مجموعة الريس</b><span>للاستثمارات الصناعية</span></span>
+    </a>
+    <div class="links">
+      <a class="nl is-active" href="#top"><span class="lbl">الرئيسية</span><i></i></a>
+      <a class="nl" href="#about"><span class="lbl">من نحن</span><i></i></a>
+      <a class="nl" href="#companies"><span class="lbl">الأنشطة <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><i></i></a>
+      <a class="nl" href="#presence"><span class="lbl">الأسواق</span><i></i></a>
+    </div>
+    <div class="actions">
+      <a class="btn-nav" href="#contact">تواصل معنا</a>
+      <a class="lang" href="#top" lang="en">EN</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="فتح القائمة"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div class="menu-panel" id="menuPanel">
+    <a href="#top">الرئيسية</a><a href="#about">من نحن</a><a href="#companies">الأنشطة</a><a href="#presence">الأسواق</a>
+    <a class="btn-nav" href="#contact">تواصل معنا</a>
+  </div>
+</nav>
+
+<!-- 01 · HERO -->
+<header class="hero" id="top">
+  <img class="hero-bg" src="assets/img/hero-skyscraper.jpg" alt="" width="2200" height="1233" fetchpriority="high">
+  <img class="hero-bg mirror" aria-hidden="true" src="assets/img/hero-skyscraper.jpg" alt="" width="2200" height="1233">
+  <span class="hero-fade" aria-hidden="true"></span>
+  <span class="hero-grad" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 298.545 298.545"><polygon points="149.27,0.49 298.055,149.27 149.27,298.055 0.49,149.27" style="stroke-opacity:0.32"/><polygon points="149.27,20.13 278.415,149.27 149.27,278.415 20.13,149.27" style="stroke-opacity:0.15"/><polygon points="149.27,0.49 298.055,149.27 149.27,298.055 0.49,149.27" style="stroke-opacity:0.73"/><polygon points="149.27,20.13 278.415,149.27 149.27,278.415 20.13,149.27" style="stroke-opacity:0.43"/></svg>
+      <img src="assets/svg/logo-gold.svg" alt="" width="95" height="168">
+    </div>
+    <div class="hero-content">
+      <h1>مجموعة الريس</h1>
+      <p class="hero-sub">أعمال عبر قطاعات متعددة</p>
+      <p class="hero-lead">مجموعة تضم أعمالاً متخصصة في الصناعة والتجارة والخدمات، تعمل في أسواق متعددة ولكلٍّ منها مجالها وعملاؤها.</p>
+      <div class="hero-actions">
+        <a class="btn-gold wide" href="#companies">استكشف أعمال المجموعة</a>
+        <a class="btn-ghost" href="#about">عن المجموعة</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 02 · STATS -->
+<section class="stats" aria-labelledby="stats-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title"><span class="eyebrow">المجموعة بالأرقام</span><h2 id="stats-h">ثلاثون عاماً من العمل عبر القارات</h2></div>
+      <p class="sec-lead">أرقام تختصر مسيرة بدأت عام 1996 في التوظيف الدولي، وتمتد اليوم إلى الصناعة والتجارة والخدمات في ثلاث قارات.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-n" dir="ltr" data-count="30" data-prefix="+">+30</span><span class="stat-l">عاماً من الخبرة</span><span class="stat-c">منذ تأسيس ليدويل عام 1996</span></div>
+      <div class="stat"><span class="stat-n" dir="ltr" data-count="6">6</span><span class="stat-l">أنشطة متخصصة</span><span class="stat-c">صناعة · تجارة · خدمات</span></div>
+      <div class="stat"><span class="stat-n" dir="ltr" data-count="6">6</span><span class="stat-l">دول نعمل منها</span><span class="stat-c">من الأردن إلى الفلبين</span></div>
+      <div class="stat"><span class="stat-n" dir="ltr" data-count="10">10</span><span class="stat-l">أسواق تصدير</span><span class="stat-c">الخليج · الشام · شمال أفريقيا</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · COMPANIES -->
+<section class="companies band" id="companies" aria-labelledby="co-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title"><span class="eyebrow">أنشطة المجموعة</span><h2 id="co-h">ست شركات. معيار جودة واحد.</h2></div>
+      <p class="sec-lead">لكل شركة في المجموعة تخصصها وفريقها وأسواقها، ويجمعها معيار جودة واحد. اختر النشاط لتتعرّف عليه.</p>
+    </div>
+    <div class="tabs-bar" id="tabsBar"><div class="tabs" role="tablist" aria-label="شركات المجموعة"><button class="tab is-active" type="button" data-target="co-charcoal" style="--accent:#F08A4B"><span class="tab-dot" aria-hidden="true"></span><span>فحم الريس</span></button><button class="tab" type="button" data-target="co-dana" style="--accent:#E7A9B0"><span class="tab-dot" aria-hidden="true"></span><span>دانا روز</span></button><button class="tab" type="button" data-target="co-amtech" style="--accent:#5FD3C3"><span class="tab-dot" aria-hidden="true"></span><span>أمتك للأسنان</span></button><button class="tab" type="button" data-target="co-leadwell" style="--accent:#7FB2FF"><span class="tab-dot" aria-hidden="true"></span><span>ليدويل</span></button><button class="tab" type="button" data-target="co-mazhar" style="--accent:#8FD3A8"><span class="tab-dot" aria-hidden="true"></span><span>مؤسسة مظهر الريس</span></button><button class="tab" type="button" data-target="co-rays" style="--accent:#E3B77A"><span class="tab-dot" aria-hidden="true"></span><span>رايز للسجّاد</span></button></div></div>
+    <div class="cards" id="cards">
+      <div class="card-slot" id="co-charcoal">
+        <article class="co-card" style="--base:#17120E;--accent:#F08A4B;--accent-14:rgba(240,138,75,0.14);--accent-28:rgba(240,138,75,0.28);--accent-55:rgba(240,138,75,0.55);--base-0:rgba(23,18,14,0);--base-70:rgba(23,18,14,0.7);--i:0" aria-label="فحم الريس">
+          <div class="co-content">
+            <div class="co-top">
+              <div class="co-meta">
+                <span class="co-pill">صناعة وتصدير الفحم</span>
+                <span class="co-count" dir="ltr">01 / 06</span>
+              </div>
+              <div class="co-name">
+                <h3>فحم الريس</h3>
+                <span class="co-en" dir="ltr">AL RAYEES CHARCOAL</span>
+              </div>
+              <p class="co-desc">نصنّع ونصدّر فحم قشر جوز الهند عالي الجودة لمصانع الشيشة والشواء حول العالم، من مصنعنا في دافاو بالفلبين.</p>
+            </div>
+            <div class="co-bottom">
+              <div class="co-facts"><div class="fact"><span class="fact-v" dir=ltr>8%</span><span class="fact-l">حد أقصى للرطوبة</span></div><div class="fact"><span class="fact-v" dir=ltr>+90</span><span class="fact-l">دقيقة اشتعال ثابت</span></div><div class="fact"><span class="fact-v" dir=ltr>7</span><span class="fact-l">أسواق تصدير</span></div></div>
+              <div class="co-foot">
+                <span class="co-where"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>الفلبين · الأردن · سوريا</span></span>
+                <a class="co-cta" href="#co-charcoal">اكتشف فحم الريس<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="co-visual">
+            <img class="co-photo" src="assets/img/co-charcoal.jpg" alt="" loading="lazy" width="500" height="528">
+            <span class="co-shade" aria-hidden="true"></span>
+            <svg class="co-index" aria-hidden="true" width="119" height="89" viewBox="0 0 119 89" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="co-index-01" maskUnits="userSpaceOnUse" x="-0.420013" y="-0.660034" width="120" height="90" fill="black">
+<rect fill="white" x="-0.420013" y="-0.660034" width="120" height="90"/>
+<path d="M38.94 1.49996C50.86 1.49996 60.02 5.17996 66.42 12.54C72.9 19.9 76.14 30.46 76.14 44.22C76.14 57.98 72.9 68.58 66.42 76.02C60.02 83.38 50.86 87.06 38.94 87.06C26.86 87.06 17.58 83.38 11.1 76.02C4.69999 68.58 1.49999 57.98 1.49999 44.22C1.49999 30.46 4.69999 19.9 11.1 12.54C17.58 5.17996 26.86 1.49996 38.94 1.49996ZM38.94 17.58C33.74 17.58 29.94 19.66 27.54 23.82C25.22 27.9 24.06 34.7 24.06 44.22C24.06 53.74 25.22 60.58 27.54 64.74C29.94 68.9 33.74 70.98 38.94 70.98C44.06 70.98 47.78 68.9 50.1 64.74C52.5 60.58 53.7 53.74 53.7 44.22C53.7 34.7 52.5 27.9 50.1 23.82C47.78 19.66 44.06 17.58 38.94 17.58ZM79.155 2.21996H117.315V86.34H95.355V10.38L104.955 19.98H79.155V2.21996Z"/>
+</mask>
+<path id="Big index" d="M38.94 1.49996C50.86 1.49996 60.02 5.17996 66.42 12.54C72.9 19.9 76.14 30.46 76.14 44.22C76.14 57.98 72.9 68.58 66.42 76.02C60.02 83.38 50.86 87.06 38.94 87.06C26.86 87.06 17.58 83.38 11.1 76.02C4.69999 68.58 1.49999 57.98 1.49999 44.22C1.49999 30.46 4.69999 19.9 11.1 12.54C17.58 5.17996 26.86 1.49996 38.94 1.49996ZM38.94 17.58C33.74 17.58 29.94 19.66 27.54 23.82C25.22 27.9 24.06 34.7 24.06 44.22C24.06 53.74 25.22 60.58 27.54 64.74C29.94 68.9 33.74 70.98 38.94 70.98C44.06 70.98 47.78 68.9 50.1 64.74C52.5 60.58 53.7 53.74 53.7 44.22C53.7 34.7 52.5 27.9 50.1 23.82C47.78 19.66 44.06 17.58 38.94 17.58ZM79.155 2.21996H117.315V86.34H95.355V10.38L104.955 19.98H79.155V2.21996Z" stroke-width="3" stroke="#F08A4B" mask="url(#co-index-01)"/>
+</svg>
+          </div>
+        </article>
+      </div>
+      <div class="card-slot" id="co-dana">
+        <article class="co-card" style="--base:#2A1219;--accent:#E7A9B0;--accent-14:rgba(231,169,176,0.14);--accent-28:rgba(231,169,176,0.28);--accent-55:rgba(231,169,176,0.55);--base-0:rgba(42,18,25,0);--base-70:rgba(42,18,25,0.7);--i:1" aria-label="دانا روز">
+          <div class="co-content">
+            <div class="co-top">
+              <div class="co-meta">
+                <span class="co-pill">مفروشات راقية</span>
+                <span class="co-count" dir="ltr">02 / 06</span>
+              </div>
+              <div class="co-name">
+                <h3>دانا روز</h3>
+                <span class="co-en" dir="ltr">DANA ROZ</span>
+              </div>
+              <p class="co-desc">أثاث وسجاد فاخر يجمع بين روح التراث المصري وخبرة الصناعة السورية، لمساحات تُصمَّم لتدوم.</p>
+            </div>
+            <div class="co-bottom">
+              <div class="co-facts"><div class="fact"><span class="fact-v" >مصر</span><span class="fact-l">روح التصميم</span></div><div class="fact"><span class="fact-v" >سوريا</span><span class="fact-l">خبرة الصناعة</span></div><div class="fact"><span class="fact-v" dir=ltr>2</span><span class="fact-l">أثاث وسجاد</span></div></div>
+              <div class="co-foot">
+                <span class="co-where"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>مصر · سوريا</span></span>
+                <a class="co-cta" href="#co-dana">اكتشف دانا روز<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="co-visual">
+            <img class="co-photo" src="assets/img/co-dana.jpg" alt="" loading="lazy" width="500" height="528">
+            <span class="co-shade" aria-hidden="true"></span>
+            <svg class="co-index" aria-hidden="true" width="152" height="89" viewBox="0 0 152 89" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="co-index-02" maskUnits="userSpaceOnUse" x="-0.420013" y="-0.540039" width="152" height="90" fill="black">
+<rect fill="white" x="-0.420013" y="-0.540039" width="152" height="90"/>
+<path d="M38.94 1.61996C50.86 1.61996 60.02 5.29996 66.42 12.66C72.9 20.02 76.14 30.58 76.14 44.34C76.14 58.1 72.9 68.7 66.42 76.14C60.02 83.5 50.86 87.18 38.94 87.18C26.86 87.18 17.58 83.5 11.1 76.14C4.69999 68.7 1.49999 58.1 1.49999 44.34C1.49999 30.58 4.69999 20.02 11.1 12.66C17.58 5.29996 26.86 1.61996 38.94 1.61996ZM38.94 17.7C33.74 17.7 29.94 19.78 27.54 23.94C25.22 28.02 24.06 34.82 24.06 44.34C24.06 53.86 25.22 60.7 27.54 64.86C29.94 69.02 33.74 71.1 38.94 71.1C44.06 71.1 47.78 69.02 50.1 64.86C52.5 60.7 53.7 53.86 53.7 44.34C53.7 34.82 52.5 28.02 50.1 23.94C47.78 19.78 44.06 17.7 38.94 17.7ZM115.995 40.62C118.395 38.14 120.355 35.66 121.875 33.18C123.395 30.62 124.155 28.42 124.155 26.58C124.155 24.26 123.315 22.46 121.635 21.18C119.955 19.9 117.595 19.26 114.555 19.26C111.115 19.26 107.355 20.22 103.275 22.14C99.195 24.06 95.235 26.62 91.395 29.82L82.995 13.98C88.435 10.06 94.075 7.01996 99.915 4.85996C105.755 2.61996 111.755 1.49996 117.915 1.49996C123.595 1.49996 128.635 2.41996 133.035 4.25995C137.435 6.01995 140.875 8.53996 143.355 11.82C145.915 15.1 147.195 18.98 147.195 23.46C147.195 28.02 145.635 32.66 142.515 37.38C139.475 42.02 135.595 46.7 130.875 51.42L106.875 75.78L103.995 69.06H149.595V86.46H85.515L85.395 72.18L115.995 40.62Z"/>
+</mask>
+<path id="Big index" d="M38.94 1.61996C50.86 1.61996 60.02 5.29996 66.42 12.66C72.9 20.02 76.14 30.58 76.14 44.34C76.14 58.1 72.9 68.7 66.42 76.14C60.02 83.5 50.86 87.18 38.94 87.18C26.86 87.18 17.58 83.5 11.1 76.14C4.69999 68.7 1.49999 58.1 1.49999 44.34C1.49999 30.58 4.69999 20.02 11.1 12.66C17.58 5.29996 26.86 1.61996 38.94 1.61996ZM38.94 17.7C33.74 17.7 29.94 19.78 27.54 23.94C25.22 28.02 24.06 34.82 24.06 44.34C24.06 53.86 25.22 60.7 27.54 64.86C29.94 69.02 33.74 71.1 38.94 71.1C44.06 71.1 47.78 69.02 50.1 64.86C52.5 60.7 53.7 53.86 53.7 44.34C53.7 34.82 52.5 28.02 50.1 23.94C47.78 19.78 44.06 17.7 38.94 17.7ZM115.995 40.62C118.395 38.14 120.355 35.66 121.875 33.18C123.395 30.62 124.155 28.42 124.155 26.58C124.155 24.26 123.315 22.46 121.635 21.18C119.955 19.9 117.595 19.26 114.555 19.26C111.115 19.26 107.355 20.22 103.275 22.14C99.195 24.06 95.235 26.62 91.395 29.82L82.995 13.98C88.435 10.06 94.075 7.01996 99.915 4.85996C105.755 2.61996 111.755 1.49996 117.915 1.49996C123.595 1.49996 128.635 2.41996 133.035 4.25995C137.435 6.01995 140.875 8.53996 143.355 11.82C145.915 15.1 147.195 18.98 147.195 23.46C147.195 28.02 145.635 32.66 142.515 37.38C139.475 42.02 135.595 46.7 130.875 51.42L106.875 75.78L103.995 69.06H149.595V86.46H85.515L85.395 72.18L115.995 40.62Z" stroke-width="3" stroke="#E7A9B0" mask="url(#co-index-02)"/>
+</svg>
+          </div>
+        </article>
+      </div>
+      <div class="card-slot" id="co-amtech">
+        <article class="co-card" style="--base:#0A2827;--accent:#5FD3C3;--accent-14:rgba(95,211,195,0.14);--accent-28:rgba(95,211,195,0.28);--accent-55:rgba(95,211,195,0.55);--base-0:rgba(10,40,39,0);--base-70:rgba(10,40,39,0.7);--i:2" aria-label="أمتك للأسنان">
+          <div class="co-content">
+            <div class="co-top">
+              <div class="co-meta">
+                <span class="co-pill">مختبر أسنان رقمي</span>
+                <span class="co-count" dir="ltr">03 / 06</span>
+              </div>
+              <div class="co-name">
+                <h3>أمتك للأسنان</h3>
+                <span class="co-en" dir="ltr">AMTECH DENTAL LABORATORY</span>
+              </div>
+              <p class="co-desc">مختبر أسنان رقمي يصمّم ويصنّع التركيبات السنية بتقنيات CAD/CAM لعيادات ومستشفيات ومؤسسات أكاديمية في الفلبين.</p>
+            </div>
+            <div class="co-bottom">
+              <div class="co-facts"><div class="fact"><span class="fact-v" dir=ltr>14</span><span class="fact-l">خدمة متخصصة</span></div><div class="fact"><span class="fact-v" dir=ltr>2019</span><span class="fact-l">سنة التأسيس</span></div><div class="fact"><span class="fact-v" >CAD/CAM</span><span class="fact-l">تصميم رقمي</span></div></div>
+              <div class="co-foot">
+                <span class="co-where"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>الفلبين · مكاتي ولاغونا</span></span>
+                <a class="co-cta" href="#co-amtech">اكتشف أمتك للأسنان<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="co-visual">
+            <img class="co-photo" src="assets/img/co-amtech.jpg" alt="" loading="lazy" width="500" height="528">
+            <span class="co-shade" aria-hidden="true"></span>
+            <svg class="co-index" aria-hidden="true" width="151" height="89" viewBox="0 0 151 89" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="co-index-03" maskUnits="userSpaceOnUse" x="-0.420013" y="-0.659912" width="152" height="90" fill="black">
+<rect fill="white" x="-0.420013" y="-0.659912" width="152" height="90"/>
+<path d="M38.94 1.50009C50.86 1.50009 60.02 5.18009 66.42 12.5401C72.9 19.9001 76.14 30.4601 76.14 44.2201C76.14 57.9801 72.9 68.5801 66.42 76.0201C60.02 83.3801 50.86 87.0601 38.94 87.0601C26.86 87.0601 17.58 83.3801 11.1 76.0201C4.69999 68.5801 1.49999 57.9801 1.49999 44.2201C1.49999 30.4601 4.69999 19.9001 11.1 12.5401C17.58 5.18009 26.86 1.50009 38.94 1.50009ZM38.94 17.5801C33.74 17.5801 29.94 19.6601 27.54 23.8201C25.22 27.9001 24.06 34.7001 24.06 44.2201C24.06 53.7401 25.22 60.5801 27.54 64.7401C29.94 68.9001 33.74 70.9801 38.94 70.9801C44.06 70.9801 47.78 68.9001 50.1 64.7401C52.5 60.5801 53.7 53.7401 53.7 44.2201C53.7 34.7001 52.5 27.9001 50.1 23.8201C47.78 19.6601 44.06 17.5801 38.94 17.5801ZM126.795 36.7801C133.435 37.7401 138.835 40.2201 142.995 44.2201C147.235 48.2201 149.355 53.4601 149.355 59.9401C149.355 65.2201 147.955 69.9401 145.155 74.1001C142.355 78.2601 138.395 81.5001 133.275 83.8201C128.235 86.1401 122.235 87.3001 115.275 87.3001C109.115 87.3001 103.035 86.3801 97.035 84.5401C91.115 82.6201 86.115 80.1401 82.035 77.1001L90.195 61.7401C93.795 64.7001 97.555 66.9401 101.475 68.4601C105.475 69.9801 109.475 70.7401 113.475 70.7401C116.595 70.7401 119.195 70.3401 121.275 69.5401C123.435 68.6601 125.075 67.4201 126.195 65.8201C127.315 64.2201 127.875 62.3001 127.875 60.0601C127.875 56.6201 126.635 54.0201 124.155 52.2601C121.675 50.5001 118.075 49.6201 113.355 49.6201H99.195V37.7401L125.715 12.0601L128.475 18.7801H86.475V2.22008H145.275V14.8201L115.275 42.5401L112.995 34.3801L126.795 36.7801Z"/>
+</mask>
+<path id="Big index" d="M38.94 1.50009C50.86 1.50009 60.02 5.18009 66.42 12.5401C72.9 19.9001 76.14 30.4601 76.14 44.2201C76.14 57.9801 72.9 68.5801 66.42 76.0201C60.02 83.3801 50.86 87.0601 38.94 87.0601C26.86 87.0601 17.58 83.3801 11.1 76.0201C4.69999 68.5801 1.49999 57.9801 1.49999 44.2201C1.49999 30.4601 4.69999 19.9001 11.1 12.5401C17.58 5.18009 26.86 1.50009 38.94 1.50009ZM38.94 17.5801C33.74 17.5801 29.94 19.6601 27.54 23.8201C25.22 27.9001 24.06 34.7001 24.06 44.2201C24.06 53.7401 25.22 60.5801 27.54 64.7401C29.94 68.9001 33.74 70.9801 38.94 70.9801C44.06 70.9801 47.78 68.9001 50.1 64.7401C52.5 60.5801 53.7 53.7401 53.7 44.2201C53.7 34.7001 52.5 27.9001 50.1 23.8201C47.78 19.6601 44.06 17.5801 38.94 17.5801ZM126.795 36.7801C133.435 37.7401 138.835 40.2201 142.995 44.2201C147.235 48.2201 149.355 53.4601 149.355 59.9401C149.355 65.2201 147.955 69.9401 145.155 74.1001C142.355 78.2601 138.395 81.5001 133.275 83.8201C128.235 86.1401 122.235 87.3001 115.275 87.3001C109.115 87.3001 103.035 86.3801 97.035 84.5401C91.115 82.6201 86.115 80.1401 82.035 77.1001L90.195 61.7401C93.795 64.7001 97.555 66.9401 101.475 68.4601C105.475 69.9801 109.475 70.7401 113.475 70.7401C116.595 70.7401 119.195 70.3401 121.275 69.5401C123.435 68.6601 125.075 67.4201 126.195 65.8201C127.315 64.2201 127.875 62.3001 127.875 60.0601C127.875 56.6201 126.635 54.0201 124.155 52.2601C121.675 50.5001 118.075 49.6201 113.355 49.6201H99.195V37.7401L125.715 12.0601L128.475 18.7801H86.475V2.22008H145.275V14.8201L115.275 42.5401L112.995 34.3801L126.795 36.7801Z" stroke-width="3" stroke="#FFFDFA" mask="url(#co-index-03)"/>
+</svg>
+          </div>
+        </article>
+      </div>
+      <div class="card-slot" id="co-leadwell">
+        <article class="co-card" style="--base:#0C1D3D;--accent:#7FB2FF;--accent-14:rgba(127,178,255,0.14);--accent-28:rgba(127,178,255,0.28);--accent-55:rgba(127,178,255,0.55);--base-0:rgba(12,29,61,0);--base-70:rgba(12,29,61,0.7);--i:3" aria-label="ليدويل">
+          <div class="co-content">
+            <div class="co-top">
+              <div class="co-meta">
+                <span class="co-pill">توظيف دولي</span>
+                <span class="co-count" dir="ltr">04 / 06</span>
+              </div>
+              <div class="co-name">
+                <h3>ليدويل</h3>
+                <span class="co-en" dir="ltr">LEADWELL INTERNATIONAL</span>
+              </div>
+              <p class="co-desc">شركة توظيف دولي في مانيلا منذ 1996، توفّر كوادر مؤهلة في الخدمات والحِرف والقطاع الطبي لأسواق الخليج وما بعدها.</p>
+            </div>
+            <div class="co-bottom">
+              <div class="co-facts"><div class="fact"><span class="fact-v" dir=ltr>1996</span><span class="fact-l">سنة التأسيس</span></div><div class="fact"><span class="fact-v" dir=ltr>4</span><span class="fact-l">فئات توظيف</span></div><div class="fact"><span class="fact-v" >POEA</span><span class="fact-l">ترخيص رسمي</span></div></div>
+              <div class="co-foot">
+                <span class="co-where"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>الفلبين ← الخليج العربي</span></span>
+                <a class="co-cta" href="#co-leadwell">اكتشف ليدويل<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="co-visual">
+            <img class="co-photo" src="assets/img/co-leadwell.jpg" alt="" loading="lazy" width="500" height="528">
+            <span class="co-shade" aria-hidden="true"></span>
+            <svg class="co-index" aria-hidden="true" width="152" height="89" viewBox="0 0 152 89" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="co-index-04" maskUnits="userSpaceOnUse" x="-0.420013" y="-0.659912" width="152" height="90" fill="black">
+<rect fill="white" x="-0.420013" y="-0.659912" width="152" height="90"/>
+<path d="M38.94 1.50009C50.86 1.50009 60.02 5.18009 66.42 12.5401C72.9 19.9001 76.14 30.4601 76.14 44.2201C76.14 57.9801 72.9 68.5801 66.42 76.0201C60.02 83.3801 50.86 87.0601 38.94 87.0601C26.86 87.0601 17.58 83.3801 11.1 76.0201C4.69999 68.5801 1.49999 57.9801 1.49999 44.2201C1.49999 30.4601 4.69999 19.9001 11.1 12.5401C17.58 5.18009 26.86 1.50009 38.94 1.50009ZM38.94 17.5801C33.74 17.5801 29.94 19.6601 27.54 23.8201C25.22 27.9001 24.06 34.7001 24.06 44.2201C24.06 53.7401 25.22 60.5801 27.54 64.7401C29.94 68.9001 33.74 70.9801 38.94 70.9801C44.06 70.9801 47.78 68.9001 50.1 64.7401C52.5 60.5801 53.7 53.7401 53.7 44.2201C53.7 34.7001 52.5 27.9001 50.1 23.8201C47.78 19.6601 44.06 17.5801 38.94 17.5801ZM80.835 68.1001V53.4601L104.715 2.22008H125.595L99.195 60.1801L93.555 51.6601H149.835V68.1001H80.835ZM118.875 33.6601H139.035V86.3401H118.875V33.6601Z"/>
+</mask>
+<path id="Big index" d="M38.94 1.50009C50.86 1.50009 60.02 5.18009 66.42 12.5401C72.9 19.9001 76.14 30.4601 76.14 44.2201C76.14 57.9801 72.9 68.5801 66.42 76.0201C60.02 83.3801 50.86 87.0601 38.94 87.0601C26.86 87.0601 17.58 83.3801 11.1 76.0201C4.69999 68.5801 1.49999 57.9801 1.49999 44.2201C1.49999 30.4601 4.69999 19.9001 11.1 12.5401C17.58 5.18009 26.86 1.50009 38.94 1.50009ZM38.94 17.5801C33.74 17.5801 29.94 19.6601 27.54 23.8201C25.22 27.9001 24.06 34.7001 24.06 44.2201C24.06 53.7401 25.22 60.5801 27.54 64.7401C29.94 68.9001 33.74 70.9801 38.94 70.9801C44.06 70.9801 47.78 68.9001 50.1 64.7401C52.5 60.5801 53.7 53.7401 53.7 44.2201C53.7 34.7001 52.5 27.9001 50.1 23.8201C47.78 19.6601 44.06 17.5801 38.94 17.5801ZM80.835 68.1001V53.4601L104.715 2.22008H125.595L99.195 60.1801L93.555 51.6601H149.835V68.1001H80.835ZM118.875 33.6601H139.035V86.3401H118.875V33.6601Z" stroke-width="3" stroke="#7FB2FF" mask="url(#co-index-04)"/>
+</svg>
+          </div>
+        </article>
+      </div>
+      <div class="card-slot" id="co-mazhar">
+        <article class="co-card" style="--base:#0F271E;--accent:#8FD3A8;--accent-14:rgba(143,211,168,0.14);--accent-28:rgba(143,211,168,0.28);--accent-55:rgba(143,211,168,0.55);--base-0:rgba(15,39,30,0);--base-70:rgba(15,39,30,0.7);--i:4" aria-label="مؤسسة مظهر الريس">
+          <div class="co-content">
+            <div class="co-top">
+              <div class="co-meta">
+                <span class="co-pill">استقدام العمالة المنزلية</span>
+                <span class="co-count" dir="ltr">05 / 06</span>
+              </div>
+              <div class="co-name">
+                <h3>مؤسسة مظهر الريس</h3>
+                <span class="co-en" dir="ltr">MAZHAR AL RAYEES</span>
+              </div>
+              <p class="co-desc">استقدام العمالة المنزلية من أوغندا وإندونيسيا وفق إجراءات رسمية وتراخيص معتمدة في كل دولة.</p>
+            </div>
+            <div class="co-bottom">
+              <div class="co-facts"><div class="fact"><span class="fact-v" dir=ltr>2</span><span class="fact-l">دول استقدام</span></div><div class="fact"><span class="fact-v" >أوغندا</span><span class="fact-l">شرق أفريقيا</span></div><div class="fact"><span class="fact-v" >إندونيسيا</span><span class="fact-l">جنوب شرق آسيا</span></div></div>
+              <div class="co-foot">
+                <span class="co-where"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>أوغندا · إندونيسيا</span></span>
+                <a class="co-cta" href="#co-mazhar">اكتشف مؤسسة مظهر الريس<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="co-visual">
+            <img class="co-photo" src="assets/img/co-mazhar.jpg" alt="" loading="lazy" width="500" height="528">
+            <span class="co-shade" aria-hidden="true"></span>
+            <svg class="co-index" aria-hidden="true" width="154" height="89" viewBox="0 0 154 89" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="co-index-05" maskUnits="userSpaceOnUse" x="-0.420013" y="-0.660156" width="154" height="90" fill="black">
+<rect fill="white" x="-0.420013" y="-0.660156" width="154" height="90"/>
+<path d="M38.94 1.49984C50.86 1.49984 60.02 5.17984 66.42 12.5398C72.9 19.8998 76.14 30.4598 76.14 44.2198C76.14 57.9798 72.9 68.5798 66.42 76.0198C60.02 83.3798 50.86 87.0598 38.94 87.0598C26.86 87.0598 17.58 83.3798 11.1 76.0198C4.69999 68.5798 1.49999 57.9798 1.49999 44.2198C1.49999 30.4598 4.69999 19.8998 11.1 12.5398C17.58 5.17984 26.86 1.49984 38.94 1.49984ZM38.94 17.5798C33.74 17.5798 29.94 19.6598 27.54 23.8198C25.22 27.8998 24.06 34.6998 24.06 44.2198C24.06 53.7398 25.22 60.5798 27.54 64.7398C29.94 68.8998 33.74 70.9798 38.94 70.9798C44.06 70.9798 47.78 68.8998 50.1 64.7398C52.5 60.5798 53.7 53.7398 53.7 44.2198C53.7 34.6998 52.5 27.8998 50.1 23.8198C47.78 19.6598 44.06 17.5798 38.94 17.5798ZM111.795 42.4198L102.555 32.8198C104.715 32.8198 106.915 32.8198 109.155 32.8198C111.395 32.8198 113.395 32.8198 115.155 32.8198C116.995 32.8198 118.395 32.8198 119.355 32.8198C125.915 32.8198 131.635 33.8998 136.515 36.0598C141.475 38.1398 145.275 41.0998 147.915 44.9398C150.555 48.7798 151.875 53.1798 151.875 58.1398C151.875 64.0598 150.435 69.2198 147.555 73.6198C144.755 77.9398 140.795 81.2998 135.675 83.6998C130.635 86.0998 124.595 87.2998 117.555 87.2998C111.955 87.2998 106.155 86.3398 100.155 84.4198C94.155 82.4998 88.875 79.9798 84.315 76.8598L92.475 61.3798C95.835 64.0998 99.475 66.3398 103.395 68.0998C107.315 69.7798 111.235 70.6198 115.155 70.6198C119.315 70.6198 122.555 69.6598 124.875 67.7398C127.195 65.7398 128.355 63.0998 128.355 59.8198C128.355 56.5398 127.235 54.0198 124.995 52.2598C122.755 50.4198 119.315 49.4998 114.675 49.4998C113.715 49.4998 112.235 49.4998 110.235 49.4998C108.235 49.4998 106.035 49.5398 103.635 49.6198C101.315 49.6998 99.075 49.7798 96.915 49.8598C94.755 49.8598 92.995 49.8998 91.635 49.9798V2.21984H148.155V19.6198H102.195L111.795 10.0198V42.4198Z"/>
+</mask>
+<path id="Big index" d="M38.94 1.49984C50.86 1.49984 60.02 5.17984 66.42 12.5398C72.9 19.8998 76.14 30.4598 76.14 44.2198C76.14 57.9798 72.9 68.5798 66.42 76.0198C60.02 83.3798 50.86 87.0598 38.94 87.0598C26.86 87.0598 17.58 83.3798 11.1 76.0198C4.69999 68.5798 1.49999 57.9798 1.49999 44.2198C1.49999 30.4598 4.69999 19.8998 11.1 12.5398C17.58 5.17984 26.86 1.49984 38.94 1.49984ZM38.94 17.5798C33.74 17.5798 29.94 19.6598 27.54 23.8198C25.22 27.8998 24.06 34.6998 24.06 44.2198C24.06 53.7398 25.22 60.5798 27.54 64.7398C29.94 68.8998 33.74 70.9798 38.94 70.9798C44.06 70.9798 47.78 68.8998 50.1 64.7398C52.5 60.5798 53.7 53.7398 53.7 44.2198C53.7 34.6998 52.5 27.8998 50.1 23.8198C47.78 19.6598 44.06 17.5798 38.94 17.5798ZM111.795 42.4198L102.555 32.8198C104.715 32.8198 106.915 32.8198 109.155 32.8198C111.395 32.8198 113.395 32.8198 115.155 32.8198C116.995 32.8198 118.395 32.8198 119.355 32.8198C125.915 32.8198 131.635 33.8998 136.515 36.0598C141.475 38.1398 145.275 41.0998 147.915 44.9398C150.555 48.7798 151.875 53.1798 151.875 58.1398C151.875 64.0598 150.435 69.2198 147.555 73.6198C144.755 77.9398 140.795 81.2998 135.675 83.6998C130.635 86.0998 124.595 87.2998 117.555 87.2998C111.955 87.2998 106.155 86.3398 100.155 84.4198C94.155 82.4998 88.875 79.9798 84.315 76.8598L92.475 61.3798C95.835 64.0998 99.475 66.3398 103.395 68.0998C107.315 69.7798 111.235 70.6198 115.155 70.6198C119.315 70.6198 122.555 69.6598 124.875 67.7398C127.195 65.7398 128.355 63.0998 128.355 59.8198C128.355 56.5398 127.235 54.0198 124.995 52.2598C122.755 50.4198 119.315 49.4998 114.675 49.4998C113.715 49.4998 112.235 49.4998 110.235 49.4998C108.235 49.4998 106.035 49.5398 103.635 49.6198C101.315 49.6998 99.075 49.7798 96.915 49.8598C94.755 49.8598 92.995 49.8998 91.635 49.9798V2.21984H148.155V19.6198H102.195L111.795 10.0198V42.4198Z" stroke-width="3" stroke="#8FD3A8" mask="url(#co-index-05)"/>
+</svg>
+          </div>
+        </article>
+      </div>
+      <div class="card-slot" id="co-rays">
+        <article class="co-card" style="--base:#2A190D;--accent:#E3B77A;--accent-14:rgba(227,183,122,0.14);--accent-28:rgba(227,183,122,0.28);--accent-55:rgba(227,183,122,0.55);--base-0:rgba(42,25,13,0);--base-70:rgba(42,25,13,0.7);--i:5" aria-label="رايز للسجّاد">
+          <div class="co-content">
+            <div class="co-top">
+              <div class="co-meta">
+                <span class="co-pill">تصنيع وتصدير السجّاد</span>
+                <span class="co-count" dir="ltr">06 / 06</span>
+              </div>
+              <div class="co-name">
+                <h3>رايز للسجّاد</h3>
+                <span class="co-en" dir="ltr">RAYS CARPET</span>
+              </div>
+              <p class="co-desc">تصنيع وتصدير السجّاد من مصر إلى أسواق خارجية متعددة، بجودة تصنيع ثابتة من الخيط حتى الشحن.</p>
+            </div>
+            <div class="co-bottom">
+              <div class="co-facts"><div class="fact"><span class="fact-v" dir=ltr>7</span><span class="fact-l">أسواق تصدير</span></div><div class="fact"><span class="fact-v" >مصر</span><span class="fact-l">مقر التصنيع</span></div><div class="fact"><span class="fact-v" >B2B</span><span class="fact-l">تصدير بالجملة</span></div></div>
+              <div class="co-foot">
+                <span class="co-where"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>مصر</span></span>
+                <a class="co-cta" href="#co-rays">اكتشف رايز للسجّاد<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="co-visual">
+            <img class="co-photo" src="assets/img/co-rays.jpg" alt="" loading="lazy" width="500" height="528">
+            <span class="co-shade" aria-hidden="true"></span>
+            <svg class="co-index" aria-hidden="true" width="153" height="89" viewBox="0 0 153 89" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="co-index-06" maskUnits="userSpaceOnUse" x="-0.420013" y="-0.540039" width="153" height="90" fill="black">
+<rect fill="white" x="-0.420013" y="-0.540039" width="153" height="90"/>
+<path d="M38.94 1.61996C50.86 1.61996 60.02 5.29996 66.42 12.66C72.9 20.02 76.14 30.58 76.14 44.34C76.14 58.1 72.9 68.7 66.42 76.14C60.02 83.5 50.86 87.18 38.94 87.18C26.86 87.18 17.58 83.5 11.1 76.14C4.69999 68.7 1.49999 58.1 1.49999 44.34C1.49999 30.58 4.69999 20.02 11.1 12.66C17.58 5.29996 26.86 1.61996 38.94 1.61996ZM38.94 17.7C33.74 17.7 29.94 19.78 27.54 23.94C25.22 28.02 24.06 34.82 24.06 44.34C24.06 53.86 25.22 60.7 27.54 64.86C29.94 69.02 33.74 71.1 38.94 71.1C44.06 71.1 47.78 69.02 50.1 64.86C52.5 60.7 53.7 53.86 53.7 44.34C53.7 34.82 52.5 28.02 50.1 23.94C47.78 19.78 44.06 17.7 38.94 17.7ZM140.835 23.22C138.515 21.46 135.835 20.14 132.795 19.26C129.835 18.3 126.755 17.82 123.555 17.82C119.155 17.82 115.515 18.74 112.635 20.58C109.755 22.34 107.635 24.94 106.275 28.38C104.915 31.74 104.275 35.74 104.355 40.38C106.355 37.5 108.955 35.26 112.155 33.66C115.435 31.98 119.355 31.14 123.915 31.14C129.355 31.14 134.075 32.3 138.075 34.62C142.075 36.86 145.155 40.02 147.315 44.1C149.555 48.18 150.675 52.98 150.675 58.5C150.675 64.42 149.395 69.54 146.835 73.86C144.275 78.18 140.675 81.54 136.035 83.94C131.395 86.26 125.955 87.42 119.715 87.42C112.355 87.42 105.995 85.74 100.635 82.38C95.275 79.02 91.155 74.26 88.275 68.1C85.395 61.86 83.955 54.42 83.955 45.78C83.955 36.82 85.515 29.02 88.635 22.38C91.835 15.74 96.275 10.62 101.955 7.01995C107.715 3.33996 114.475 1.49996 122.235 1.49996C126.875 1.49996 131.635 2.09996 136.515 3.29996C141.395 4.49996 145.555 6.17996 148.995 8.33996L140.835 23.22ZM119.235 46.74C116.595 46.74 114.315 47.26 112.395 48.3C110.475 49.34 109.035 50.78 108.075 52.62C107.115 54.38 106.635 56.42 106.635 58.74C106.635 60.26 106.875 61.74 107.355 63.18C107.835 64.54 108.555 65.78 109.515 66.9C110.555 68.02 111.835 68.9 113.355 69.54C114.955 70.1 116.795 70.38 118.875 70.38C121.435 70.38 123.595 69.94 125.355 69.06C127.115 68.1 128.475 66.74 129.435 64.98C130.475 63.14 130.995 60.94 130.995 58.38C130.995 54.7 129.955 51.86 127.875 49.86C125.875 47.78 122.995 46.74 119.235 46.74Z"/>
+</mask>
+<path id="Big index" d="M38.94 1.61996C50.86 1.61996 60.02 5.29996 66.42 12.66C72.9 20.02 76.14 30.58 76.14 44.34C76.14 58.1 72.9 68.7 66.42 76.14C60.02 83.5 50.86 87.18 38.94 87.18C26.86 87.18 17.58 83.5 11.1 76.14C4.69999 68.7 1.49999 58.1 1.49999 44.34C1.49999 30.58 4.69999 20.02 11.1 12.66C17.58 5.29996 26.86 1.61996 38.94 1.61996ZM38.94 17.7C33.74 17.7 29.94 19.78 27.54 23.94C25.22 28.02 24.06 34.82 24.06 44.34C24.06 53.86 25.22 60.7 27.54 64.86C29.94 69.02 33.74 71.1 38.94 71.1C44.06 71.1 47.78 69.02 50.1 64.86C52.5 60.7 53.7 53.86 53.7 44.34C53.7 34.82 52.5 28.02 50.1 23.94C47.78 19.78 44.06 17.7 38.94 17.7ZM140.835 23.22C138.515 21.46 135.835 20.14 132.795 19.26C129.835 18.3 126.755 17.82 123.555 17.82C119.155 17.82 115.515 18.74 112.635 20.58C109.755 22.34 107.635 24.94 106.275 28.38C104.915 31.74 104.275 35.74 104.355 40.38C106.355 37.5 108.955 35.26 112.155 33.66C115.435 31.98 119.355 31.14 123.915 31.14C129.355 31.14 134.075 32.3 138.075 34.62C142.075 36.86 145.155 40.02 147.315 44.1C149.555 48.18 150.675 52.98 150.675 58.5C150.675 64.42 149.395 69.54 146.835 73.86C144.275 78.18 140.675 81.54 136.035 83.94C131.395 86.26 125.955 87.42 119.715 87.42C112.355 87.42 105.995 85.74 100.635 82.38C95.275 79.02 91.155 74.26 88.275 68.1C85.395 61.86 83.955 54.42 83.955 45.78C83.955 36.82 85.515 29.02 88.635 22.38C91.835 15.74 96.275 10.62 101.955 7.01995C107.715 3.33996 114.475 1.49996 122.235 1.49996C126.875 1.49996 131.635 2.09996 136.515 3.29996C141.395 4.49996 145.555 6.17996 148.995 8.33996L140.835 23.22ZM119.235 46.74C116.595 46.74 114.315 47.26 112.395 48.3C110.475 49.34 109.035 50.78 108.075 52.62C107.115 54.38 106.635 56.42 106.635 58.74C106.635 60.26 106.875 61.74 107.355 63.18C107.835 64.54 108.555 65.78 109.515 66.9C110.555 68.02 111.835 68.9 113.355 69.54C114.955 70.1 116.795 70.38 118.875 70.38C121.435 70.38 123.595 69.94 125.355 69.06C127.115 68.1 128.475 66.74 129.435 64.98C130.475 63.14 130.995 60.94 130.995 58.38C130.995 54.7 129.955 51.86 127.875 49.86C125.875 47.78 122.995 46.74 119.235 46.74Z" stroke-width="3" stroke="#E3B77A" mask="url(#co-index-06)"/>
+</svg>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="carousel-ui" aria-hidden="true"><div class="dots" id="dots"></div><span class="car-count" id="carCount" dir="ltr">01 / 06</span></div>
+  </div>
+</section>
+
+<!-- 04 · ABOUT -->
+<section class="about band" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="intro">
+      <div class="about-content">
+        <span class="eyebrow">من نحن</span>
+        <h2 id="about-h">نحن مُصنّعون،<br>ولسنا وسطاء</h2>
+        <p class="about-lead">مجموعة الريس مجموعة أعمال متعددة الأنشطة، تجمع خبرات صناعية وتجارية وخدمية تمتد من آسيا إلى الشرق الأوسط وأفريقيا. تعمل كل شركة فيها بفريقها المتخصص، ويجمعها معيار جودة واحد.</p>
+        <p class="highlight">نمتلك خطوط الإنتاج، ونشرف على الجودة بأنفسنا من المصدر حتى التسليم.</p>
+        <div class="pillars">
+          <div class="pillar"><span class="ibox"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></span><span class="ptxt"><b>ملكية سلسلة القيمة</b><span>من المادة الخام إلى المنتج النهائي، دون وسطاء.</span></span></div>
+          <div class="pillar"><span class="ibox"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="ptxt"><b>جودة موثّقة</b><span>معايير فحص واضحة لكل شحنة وكل منتج.</span></span></div>
+          <div class="pillar"><span class="ibox"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="ptxt"><b>حضور في 6 دول</b><span>مصانع ومكاتب من الأردن إلى الفلبين.</span></span></div>
+        </div>
+        <div class="about-actions">
+          <a class="btn-navy" href="#about">تعرّف على المجموعة<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+          <a class="link-gold" href="#about"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>تحميل الملف التعريفي</a>
+        </div>
+      </div>
+      <div class="media">
+        <span class="frame" aria-hidden="true"></span>
+        <img class="photo" src="assets/img/about-global-business.jpg" alt="مسؤولون يراجعون عقوداً وخريطة للعالم على طاولة اجتماعات" loading="lazy" width="1024" height="1280">
+        <span class="tint" aria-hidden="true"></span>
+        <div class="lic">
+          <small>تراخيص واعتمادات دولية</small>
+          <b>نعمل بتراخيص رسمية في كل دولة</b>
+          <div class="chips"><span>السجل التجاري السوري</span><span>POEA</span><span>SEC</span><span>UN</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="vmv">
+      <article class="vcard dark"><div class="vtop"><span class="ibox lg"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span><span class="vnum">01</span></div><h3>رؤيتنا</h3><p>أن نكون المجموعة المرجعية في كل قطاع نعمل فيه، بجودة معتمدة وحضور عالمي وثقة طويلة الأمد.</p></article>
+      <article class="vcard"><div class="vtop"><span class="ibox lg"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="vnum">02</span></div><h3>رسالتنا</h3><p>تقديم منتجات وخدمات عالية الجودة وفق المعايير الدولية، بدقة في المواصفات، ومسؤولية تجاه البيئة، وشفافية مع شركائنا.</p></article>
+      <article class="vcard"><div class="vtop"><span class="ibox lg"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span><span class="vnum">03</span></div><h3>قيمنا</h3>
+        <div class="chips vchips"><span>الشراكات المستدامة</span><span>المسؤولية البيئية</span><span>الشفافية والحوكمة</span><span>الجودة الموثّقة</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · PRESENCE -->
+<section class="presence band" id="presence" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title"><span class="eyebrow">حضورنا حول العالم</span><h2 id="pr-h">من آسيا إلى الشرق الأوسط وأفريقيا</h2></div>
+      <p class="sec-lead">مصانع ومكاتب في ست دول، وشحنات تصل إلى أسواق الخليج والشام وشمال أفريقيا. مرّر على أي دولة لترى الشركات العاملة فيها.</p>
+    </div>
+    <div class="map" id="map">
+      <img class="map-land" src="assets/svg/world-map.svg" alt="خريطة تُظهر دول عمليات المجموعة وأسواق التصدير" width="1184" height="616">
+      <img class="map-land" src="assets/svg/routes.svg" alt="" width="1184" height="616">
+      <span class="exp-dot" style="left:43.589%;top:49.854%" title="السعودية"></span><span class="exp-dot" style="left:44.194%;top:45.055%" title="الكويت"></span><span class="exp-dot" style="left:45.860%;top:49.252%" title="قطر"></span><span class="exp-dot" style="left:49.123%;top:50.950%" title="عُمان"></span><span class="exp-dot" style="left:42.501%;top:40.901%" title="العراق"></span><span class="exp-dot" style="left:38.291%;top:40.247%" title="لبنان"></span><span class="exp-dot" style="left:22.948%;top:37.070%" title="الجزائر"></span><span class="exp-dot" style="left:27.743%;top:41.336%" title="ليبيا"></span>
+      <span class="map-label" style="left:40.190%;top:35.002%">الأردن · سوريا</span><span class="map-label" style="left:30.177%;top:41.667%">مصر</span><span class="map-label" style="left:30.163%;top:70.006%">أوغندا</span><span class="map-label" style="left:68.595%;top:81.609%">إندونيسيا</span>
+      <button class="op-pin" type="button" style="left:38.481%;top:42.359%" data-x="455.61" data-y="260.93" data-name="الأردن" data-sub="مكاتب عمّان · صالة عرض رأس العين" data-cos="فحم الريس~#F08A4B" aria-label="الأردن"><span class="ring"></span><span class="dot"></span></button><button class="op-pin" type="button" style="left:38.670%;top:40.683%" data-x="457.85" data-y="250.61" data-name="سوريا" data-sub="مسجّلة في السجل التجاري السوري" data-cos="فحم الريس~#F08A4B|دانا روز~#E7A9B0" aria-label="سوريا"><span class="ring"></span><span class="dot"></span></button><button class="op-pin" type="button" style="left:36.258%;top:44.427%" data-x="429.29" data-y="273.67" data-name="مصر" data-sub="تصنيع السجّاد والمفروشات" data-cos="دانا روز~#E7A9B0|رايز للسجّاد~#E3B77A" aria-label="مصر"><span class="ring"></span><span class="dot"></span></button><button class="op-pin" type="button" style="left:36.920%;top:72.766%" data-x="437.13" data-y="448.24" data-name="أوغندا" data-sub="استقدام العمالة المنزلية" data-cos="مؤسسة مظهر الريس~#8FD3A8" aria-label="أوغندا"><span class="ring"></span><span class="dot"></span></button><button class="op-pin" type="button" style="left:72.016%;top:78.687%" data-x="852.67" data-y="484.71" data-name="إندونيسيا" data-sub="إنتاج واستقدام" data-cos="فحم الريس~#F08A4B|مؤسسة مظهر الريس~#8FD3A8" aria-label="إندونيسيا"><span class="ring"></span><span class="dot"></span></button><button class="op-pin" type="button" style="left:80.909%;top:66.568%" data-x="957.96" data-y="410.06" data-name="الفلبين" data-sub="مصنع دافاو · مكاتب مانيلا ومكاتي ولاغونا" data-cos="فحم الريس~#F08A4B|أمتك للأسنان~#5FD3C3|ليدويل~#7FB2FF" aria-label="الفلبين"><span class="ring"></span><span class="dot"></span></button><button class="op-pin" type="button" style="left:78.733%;top:59.620%" data-x="932.20" data-y="367.26" data-name="الفلبين" data-sub="مصنع دافاو · مكاتب مانيلا ومكاتي ولاغونا" data-cos="فحم الريس~#F08A4B|أمتك للأسنان~#5FD3C3|ليدويل~#7FB2FF" aria-label="الفلبين · مانيلا"><span class="ring"></span><span class="dot"></span></button>
+      <span class="tip-line" id="tipLine" style="left:78.733%;top:57.347%;height:6.818%"></span>
+      <div class="tip" id="tip" style="left:61.250%;top:21.308%" role="status" aria-live="polite">
+        <b>الفلبين</b><small>مصنع دافاو · مكاتب مانيلا ومكاتي ولاغونا</small>
+        <span class="co"><i style="background:#F08A4B"></i>فحم الريس</span>
+        <span class="co"><i style="background:#5FD3C3"></i>أمتك للأسنان</span>
+        <span class="co"><i style="background:#7FB2FF"></i>ليدويل</span>
+      </div>
+    </div>
+    <div class="lists">
+      <div class="list"><span class="list-head"><i style="background:var(--gold-300)"></i>دول العمليات</span><div class="chips"><span class="chip chip-count"><b>1</b><span>الأردن</span></span><span class="chip chip-count"><b>2</b><span>سوريا</span></span><span class="chip chip-count"><b>2</b><span>مصر</span></span><span class="chip chip-count"><b>3</b><span>الفلبين</span></span><span class="chip chip-count"><b>2</b><span>إندونيسيا</span></span><span class="chip chip-count"><b>1</b><span>أوغندا</span></span></div></div>
+      <div class="list"><span class="list-head"><i style="background:rgba(255,253,250,.85)"></i>أسواق التصدير</span><div class="chips"><span class="chip">السعودية</span><span class="chip">الكويت</span><span class="chip">قطر</span><span class="chip">عُمان</span><span class="chip">العراق</span><span class="chip">لبنان</span><span class="chip">الجزائر</span><span class="chip">ليبيا</span><span class="chip">مصر</span><span class="chip">الأردن</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · CTA -->
+<section class="cta" id="contact" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="panel">
+      <div class="panel-decor" aria-hidden="true">
+        <span class="d1"></span><span class="d2"></span>
+        <img src="assets/svg/logo-cta-corner.svg" alt="" width="317" height="560">
+      </div>
+      <div class="cta-content">
+        <span class="eyebrow">لنعمل معاً</span>
+        <h2 id="cta-h">شريكك في الصناعة<br>والتجارة والخدمات</h2>
+        <p>للشراكات والاستفسارات التجارية والعلاقات الإعلامية، تواصل مع إدارة المجموعة مباشرة، أو اختر الشركة التي تهمّك.</p>
+        <div class="cta-actions">
+          <a class="btn-gold" href="#contact">تواصل معنا<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+          <a class="btn-line" href="#contact"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <div class="f-logo"><img src="assets/svg/logo-mark-footer.svg" alt="" width="32" height="56"><span><b>مجموعة الريس</b><span>للاستثمارات الصناعية</span></span></div>
+        <p class="f-tag">مجموعة واحدة. جودة معتمدة.<br>خبرة صناعية وتجارية وخدمية تمتد عبر القارات.</p>
+      </div>
+      <div class="f-col"><h4>أنشطة المجموعة</h4><a href="#co-charcoal" class="f-link"><span class="f-dot" style="background:#F08A4B"></span>فحم الريس</a><a href="#co-dana" class="f-link"><span class="f-dot" style="background:#E7A9B0"></span>دانا روز</a><a href="#co-amtech" class="f-link"><span class="f-dot" style="background:#5FD3C3"></span>أمتك للأسنان</a><a href="#co-leadwell" class="f-link"><span class="f-dot" style="background:#7FB2FF"></span>ليدويل</a><a href="#co-mazhar" class="f-link"><span class="f-dot" style="background:#8FD3A8"></span>مؤسسة مظهر الريس</a><a href="#co-rays" class="f-link"><span class="f-dot" style="background:#E3B77A"></span>رايز للسجّاد</a></div>
+      <div class="f-col"><h4>المجموعة</h4>
+        <a class="f-link" href="#about">من نحن</a><a class="f-link" href="#presence">الأسواق</a><a class="f-link" href="#about">الملف التعريفي</a><a class="f-link" href="#top">الأخبار</a><a class="f-link" href="#contact">تواصل معنا</a>
+      </div>
+      <div class="f-col"><h4>تواصل</h4>
+        <span class="f-link"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span dir="ltr">AlraiyesCorporation@alrayees.com</span></span>
+        <span class="f-link"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><span dir="ltr">+962 78 299 0001</span>&nbsp; الأردن</span></span>
+        <span class="f-link"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><span dir="ltr">+63 961 641 6818</span>&nbsp; الفلبين</span></span>
+        <span class="f-link"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>واتساب المجموعة</span>
+      </div>
+    </div>
+    <div class="f-bar">
+      <span>© 2026 مجموعة الريس. جميع الحقوق محفوظة.</span>
+      <div class="f-legal">
+        <a href="#top">سياسة الخصوصية</a><a href="#top">الشروط والأحكام</a><a class="en" href="#top" lang="en">English</a>
+        <a class="to-top" href="#top" aria-label="العودة إلى الأعلى"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="motion/base.js"></script>
+<script src="motion/vendor/gsap.min.js"></script>
+<script src="motion/vendor/ScrollTrigger.min.js"></script>
+<script src="motion/motion.js"></script>
+</body>
+</html>
