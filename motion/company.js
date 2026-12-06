@@ -136,8 +136,9 @@
       const at = i * .14;
       tl.fromTo(c, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: OUT, clearProps: 'all' }, at)
         .fromTo($('.cp-prod-img', c), { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: IO, clearProps: 'clipPath' }, at + .1)
-        .fromTo($('.cp-prod-img img', c), { scale: 1.2 }, { scale: 1, duration: 1.6, ease: SOFT, clearProps: 'scale' }, at + .1)
-        .fromTo($$('.cp-tags span', c), { autoAlpha: 0, scale: .8 }, { autoAlpha: 1, scale: 1, duration: .5, ease: 'back.out(1.6)', stagger: .06, clearProps: 'all' }, at + .7);
+        .fromTo($('.cp-prod-img img', c), { scale: 1.2 }, { scale: 1, duration: 1.6, ease: SOFT, clearProps: 'scale' }, at + .1);
+      const tags = $$('.cp-tags span', c);
+      if (tags.length) tl.fromTo(tags, { autoAlpha: 0, scale: .8 }, { autoAlpha: 1, scale: 1, duration: .5, ease: 'back.out(1.6)', stagger: .06, clearProps: 'all' }, at + .7);
     });
   }
 
