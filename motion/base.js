@@ -1,5 +1,6 @@
-/* Interaction layer. Works on its own: no GSAP, no animation required.
-   motion.js listens to the "ar:*" events fired here and adds movement on top. */
+/* Interaction layer for every page. Works on its own: no GSAP, no animation required.
+   motion.js (homepage) and company.js (company pages) listen to the "ar:*" events fired here and add movement on top.
+   Each block below only runs when its part of the page exists. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
@@ -7,7 +8,18 @@
   const mobile = matchMedia('(max-width: 1024px)');
   const fire = (name, detail) => document.dispatchEvent(new CustomEvent('ar:' + name, { detail }));
   const scrollY_ = (y) => scrollTo({ top: Math.max(0, y), behavior: reduceMQ.matches ? 'auto' : 'smooth' });
-  const AR = window.AR = { $, $$, fire, mobile, stack: null, scrollTo: scrollY_ };
+  const home = !!$('#cards');
+
+  /* the six group companies; `page` is set once a company has its own page */
+  const COMPANIES = [
+    { k: 'charcoal', ar: 'فحم الريس', accent: '#F08A4B', page: 'charcoal.html' },
+    { k: 'dana', ar: 'دانا روز', accent: '#E7A9B0', page: 'dana.html' },
+    { k: 'amtech', ar: 'أمتك للأسنان', accent: '#5FD3C3', page: 'amtech.html' },
+    { k: 'leadwell', ar: 'ليدويل', accent: '#7FB2FF', page: 'leadwell.html' },
+    { k: 'mazhar', ar: 'مؤسسة مظهر الريس', accent: '#8FD3A8', page: 'mazhar.html' },
+    { k: 'rays', ar: 'رايز للسجّاد', accent: '#E3B77A', page: 'rays.html' },
+  ];
+  const AR = window.AR = { $, $$, fire, mobile, stack: null, scrollTo: scrollY_, COMPANIES, go: () => {}, mark: () => {} };
   root.classList.add('js-on');
 
   /* ---------- toast for pages that do not exist yet ---------- */
@@ -15,10 +27,13 @@
   toast.setAttribute('role', 'status');
   document.body.append(toast);
   let toastT;
-  const say = msg => { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-on'), 2600); };
+  const say = AR.say = msg => { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-on'), 2600); };
   const soon = a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); say('هذه الصفحة ليست جزءاً من النموذج بعد'); });
-  $$('.co-cta, .about-actions a, .lang, .f-legal a:not(.to-top)').forEach(soon);
+  $$('.about-actions a, .lang, .f-legal a:not(.to-top), [data-soon]').forEach(soon);
   $$('.f-link').filter(a => /الملف التعريفي|الأخبار/.test(a.textContent)).forEach(soon);
+  /* company buttons and footer links open the company's page when it exists */
+  $$('.co-cta').forEach((a, i) => { const c = COMPANIES[i]; if (c && c.page) a.href = c.page; else soon(a); });
+  $$('.f-link[href*="#co-"]').forEach(a => { const c = COMPANIES.find(x => a.getAttribute('href').endsWith('#co-' + x.k)); if (c && c.page) a.href = c.page; });
 
   /* ---------- real contact links (details already shown in the footer / used by the current site) ---------- */
   const MAIL = 'mailto:AlraiyesCorporation@alrayees.com', WA = 'https://wa.me/962787000185';
@@ -36,8 +51,8 @@
     else toLink(s, WA);
   });
   const ctaMain = $('.cta .btn-gold'), ctaWa = $('.cta .btn-line');
-  ctaMain.href = MAIL;
-  Object.assign(ctaWa, { href: WA, target: '_blank', rel: 'noopener' });
+  if (ctaMain) ctaMain.href = MAIL;
+  if (ctaWa) Object.assign(ctaWa, { href: WA, target: '_blank', rel: 'noopener' });
 
   /* ---------- menu ---------- */
   const nav = $('#nav'), menuBtn = $('#menuBtn'), panel = $('#menuPanel');
@@ -46,73 +61,79 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (panel.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } closeDD(); } });
   mobile.addEventListener('change', () => setMenu(false));
 
-  /* ---------- companies: tabs, dots, swipe ---------- */
-  const cards = $('#cards'), slots = $$('.card-slot'), tabs = $$('.tab'), tabsEl = $('.tabs'), dots = $('#dots');
-  const cards0 = slots.map(s => s.firstElementChild);
-  let cur = -1, seen = 0;
-  const mark = i => {
-    if (i === cur) return; cur = i;
-    tabs.forEach((t, j) => { t.classList.toggle('is-active', i === j); t.setAttribute('aria-selected', i === j); });
-    $$('button', dots).forEach((d, j) => d.classList.toggle('is-active', i === j));
-    $('#carCount').textContent = '0' + (i + 1) + ' / 06';
-    if (seen++ && tabsEl.scrollWidth > tabsEl.clientWidth + 2) {
-      const a = tabs[i].getBoundingClientRect(), b = tabsEl.getBoundingClientRect();
-      tabsEl.scrollTo({ left: Math.min(0, tabsEl.scrollLeft + (a.left + a.right) / 2 - (b.left + b.right) / 2), behavior: reduceMQ.matches ? 'auto' : 'smooth' });
-    }
-    fire('company', i);
-  };
-  const go = i => {
-    if (mobile.matches) {
-      const pad = parseFloat(getComputedStyle(cards).paddingRight);
-      const dx = slots[i].getBoundingClientRect().right - cards.getBoundingClientRect().right + pad;
-      cards.scrollTo({ left: cards.scrollLeft + dx, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
-      const r = cards.getBoundingClientRect();
-      if (r.top > innerHeight * .8 || r.bottom < 120) scrollY_(r.top + scrollY - 90);
-    } else {
-      /* travelling to a card: keep the nav away so it never covers the card's top on short screens */
-      AR.lock = performance.now() + 1800;
-      addEventListener('scrollend', () => setTimeout(() => { AR.lock = 0; acc = 0; lastY = scrollY; }, 150), { once: true });
-      const r = cards0[i].getBoundingClientRect();
-      scrollY_(AR.stack ? AR.stack.yFor(i) : r.top + scrollY - Math.max(16, (innerHeight - r.height) / 2));
-    }
-  };
-  AR.go = go; AR.mark = mark;
-  slots.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', 'الشركة ' + (i + 1)); b.onclick = () => go(i);
-    dots.append(b);
-  });
-  dots.parentElement.removeAttribute('aria-hidden');
-  tabs.forEach((t, i) => {
-    t.setAttribute('role', 'tab');
-    t.addEventListener('click', () => { go(i); if (!AR.stack && !mobile.matches) mark(i); });
-    t.addEventListener('keydown', e => {
-      const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return;
-      e.preventDefault(); const n = (i + d + 6) % 6; tabs[n].focus({ preventScroll: true }); tabs[n].click();
+  /* ---------- homepage: companies tabs, dots, swipe ---------- */
+  let acc = 0, lastY = scrollY, cards0 = [];
+  const cards = $('#cards'), slots = $$('.card-slot');
+  if (home) {
+    const tabs = $$('.tab'), tabsEl = $('.tabs'), dots = $('#dots');
+    cards0 = slots.map(s => s.firstElementChild);
+    let cur = -1, seen = 0;
+    const mark = i => {
+      if (i === cur) return; cur = i;
+      tabs.forEach((t, j) => { t.classList.toggle('is-active', i === j); t.setAttribute('aria-selected', i === j); });
+      $$('button', dots).forEach((d, j) => d.classList.toggle('is-active', i === j));
+      $('#carCount').textContent = '0' + (i + 1) + ' / 06';
+      if (seen++ && tabsEl.scrollWidth > tabsEl.clientWidth + 2) {
+        const a = tabs[i].getBoundingClientRect(), b = tabsEl.getBoundingClientRect();
+        tabsEl.scrollTo({ left: Math.min(0, tabsEl.scrollLeft + (a.left + a.right) / 2 - (b.left + b.right) / 2), behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+      }
+      fire('company', i);
+    };
+    const go = i => {
+      if (mobile.matches) {
+        const pad = parseFloat(getComputedStyle(cards).paddingRight);
+        const dx = slots[i].getBoundingClientRect().right - cards.getBoundingClientRect().right + pad;
+        cards.scrollTo({ left: cards.scrollLeft + dx, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+        const r = cards.getBoundingClientRect();
+        if (r.top > innerHeight * .8 || r.bottom < 120) scrollY_(r.top + scrollY - 90);
+      } else {
+        /* travelling to a card: keep the nav away so it never covers the card's top on short screens */
+        AR.lock = performance.now() + 1800;
+        addEventListener('scrollend', () => setTimeout(() => { AR.lock = 0; acc = 0; lastY = scrollY; }, 150), { once: true });
+        const r = cards0[i].getBoundingClientRect();
+        scrollY_(AR.stack ? AR.stack.yFor(i) : r.top + scrollY - Math.max(16, (innerHeight - r.height) / 2));
+      }
+    };
+    AR.go = go; AR.mark = mark;
+    slots.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', 'الشركة ' + (i + 1)); b.onclick = () => go(i);
+      dots.append(b);
     });
-  });
-  let raf = 0;
-  cards.addEventListener('scroll', () => {
-    if (!mobile.matches || raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      const c = cards.getBoundingClientRect(), m = c.right - parseFloat(getComputedStyle(cards).paddingRight);
-      const atEnd = Math.abs(cards.scrollLeft) + cards.clientWidth >= cards.scrollWidth - 4;
-      const d = slots.map(s => Math.abs(s.getBoundingClientRect().right - m));
-      mark(atEnd ? 5 : d.indexOf(Math.min(...d)));
-      fire('swipe');
+    dots.parentElement.removeAttribute('aria-hidden');
+    tabs.forEach((t, i) => {
+      t.setAttribute('role', 'tab');
+      t.addEventListener('click', () => { go(i); if (!AR.stack && !mobile.matches) mark(i); });
+      t.addEventListener('keydown', e => {
+        const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); const n = (i + d + 6) % 6; tabs[n].focus({ preventScroll: true }); tabs[n].click();
+      });
     });
-  }, { passive: true });
-  mark(0);
+    let raf = 0;
+    cards.addEventListener('scroll', () => {
+      if (!mobile.matches || raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const c = cards.getBoundingClientRect(), m = c.right - parseFloat(getComputedStyle(cards).paddingRight);
+        const atEnd = Math.abs(cards.scrollLeft) + cards.clientWidth >= cards.scrollWidth - 4;
+        const d = slots.map(s => Math.abs(s.getBoundingClientRect().right - m));
+        mark(atEnd ? 5 : d.indexOf(Math.min(...d)));
+        fire('swipe');
+      });
+    }, { passive: true });
+    mark(0);
+  }
 
-  /* ---------- "companies" dropdown (the arrow in the design had no menu behind it) ---------- */
-  const ddLink = $('.nl[href="#companies"]');
+  /* ---------- "companies" dropdown ---------- */
+  const ddLink = $('.nl[href$="#companies"]');
   const dd = Object.assign(document.createElement('div'), { className: 'dd', id: 'ddCompanies' });
-  tabs.forEach((t, i) => {
-    const a = Object.assign(document.createElement('a'), { href: '#' + t.dataset.target, className: 'dd-item' });
-    a.style.setProperty('--accent', t.style.getPropertyValue('--accent'));
-    a.innerHTML = '<i></i><span></span>'; $('span', a).textContent = t.textContent.trim();
-    a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closeDD(); go(i); });
+  COMPANIES.forEach((c, i) => {
+    const href = c.page || (home ? '#co-' + c.k : 'index.html#co-' + c.k);
+    const a = Object.assign(document.createElement('a'), { href, className: 'dd-item' });
+    a.style.setProperty('--accent', c.accent);
+    a.innerHTML = '<i></i><span></span>'; $('span', a).textContent = c.ar;
+    if (document.body.dataset.company === c.k) a.setAttribute('aria-current', 'page');
+    if (home && !c.page) a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closeDD(); AR.go(i); });
     dd.append(a);
   });
   const ddWrap = Object.assign(document.createElement('div'), { className: 'dd-wrap' });
@@ -139,41 +160,91 @@
     if (!el) return;
     e.preventDefault(); setMenu(false);
     const ci = slots.indexOf(el);
-    if (ci >= 0) return go(ci);
+    if (ci >= 0) return AR.go(ci);
     scrollY_(id === 'top' ? 0 : el.getBoundingClientRect().top + scrollY);
     history.replaceState(null, '', '#' + id);
   });
 
   /* ---------- nav state ---------- */
-  const navLinks = $$('.nl'), watch = [['top', '#top'], ['companies', '#companies'], ['about', '#about'], ['presence', '#presence']];
-  const contact = $('#contact'), bar = Object.assign(document.createElement('span'), { className: 'nav-bar' });
+  const navLinks = $$('.nl'), watch = home ? ['top', 'companies', 'about', 'presence'] : [];
+  const contact = home ? $('#contact') : null, bar = Object.assign(document.createElement('span'), { className: 'nav-bar' });
   nav.append(bar);
-  let lastY = scrollY, acc = 0, tick = 0;
+  let tick = 0;
   const onScroll = () => {
     tick = 0;
     /* read everything first, write after: no forced layout while scrolling */
     const y = scrollY, d = y - lastY, prog = y / Math.max(1, root.scrollHeight - innerHeight), at = innerHeight * .4; lastY = y;
     let id = 'top';
-    for (const [k] of watch) if (document.getElementById(k).getBoundingClientRect().top < at) id = k;
-    if (contact.getBoundingClientRect().top < at) id = '';
+    for (const k of watch) if (document.getElementById(k).getBoundingClientRect().top < at) id = k;
+    if (contact && contact.getBoundingClientRect().top < at) id = '';
     /* no deck (very short screens, reduced motion): the tab follows the card nearest the middle */
     let near = -1;
-    if (!AR.stack && !mobile.matches) { const m = innerHeight / 2, ds = cards0.map(c => { const r = c.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - m); }); near = ds.indexOf(Math.min(...ds)); }
+    if (home && !AR.stack && !mobile.matches) { const m = innerHeight / 2, ds = cards0.map(c => { const r = c.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - m); }); near = ds.indexOf(Math.min(...ds)); }
     acc = Math.sign(d) === Math.sign(acc) ? acc + d : d;
-    if (near >= 0) mark(near);
+    if (near >= 0) AR.mark(near);
     nav.classList.toggle('is-solid', y > 60);
     if (y < 200 || nav.classList.contains('menu-open') || nav.matches(':has(:focus-visible)')) nav.classList.remove('is-hidden');
     else if (AR.lock > performance.now()) nav.classList.add('is-hidden');
     else if (acc > 24) { nav.classList.add('is-hidden'); closeDD(); }
     else if (acc < -24) nav.classList.remove('is-hidden');
-    navLinks.forEach(l => { const on = l.getAttribute('href') === '#' + id; if (on !== l.classList.contains('is-active')) { l.classList.toggle('is-active', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); fire('nav'); } });
+    if (home) navLinks.forEach(l => { const on = l.getAttribute('href') === '#' + id; if (on !== l.classList.contains('is-active')) { l.classList.toggle('is-active', on); on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); fire('nav'); } });
     bar.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
   };
   addEventListener('scroll', () => { tick ||= requestAnimationFrame(onScroll); }, { passive: true });
   nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
   onScroll();
 
-  /* ---------- map ---------- */
+  /* ---------- tabs anywhere: [data-tabs] holds role=tab buttons that point at role=tabpanel ids ---------- */
+  $$('[data-tabs]').forEach(list => {
+    const ts = $$('[role="tab"]', list), panels = ts.map(t => document.getElementById(t.getAttribute('aria-controls')));
+    const pick = (i, focus) => {
+      ts.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; t.classList.toggle('is-active', on); panels[j].hidden = !on; });
+      if (focus) ts[i].focus();
+      fire('tab', { list, i, panel: panels[i] });
+    };
+    ts.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', e => {
+        const n = { ArrowLeft: i + 1, ArrowRight: i - 1, Home: 0, End: ts.length - 1 }[e.key];
+        if (n === undefined) return; e.preventDefault(); pick((n + ts.length) % ts.length, true);
+      });
+    });
+    pick(Math.max(0, ts.findIndex(t => t.getAttribute('aria-selected') === 'true')));
+  });
+
+  /* ---------- inquiry form: builds an email or WhatsApp message (a static site cannot send it by itself) ---------- */
+  $$('form[data-inquiry]').forEach(form => {
+    const err = $('.form-error', form);
+    const collect = () => {
+      const bad = $$('[required]', form).filter(f => !f.value.trim());
+      $$('[aria-invalid]', form).forEach(f => f.removeAttribute('aria-invalid'));
+      bad.forEach(f => f.setAttribute('aria-invalid', 'true'));
+      if (bad.length) { err.textContent = 'يرجى تعبئة: ' + bad.map(f => $('label[for="' + f.id + '"]', form).textContent.replace('*', '').trim()).join('، '); err.hidden = false; bad[0].focus(); return null; }
+      err.hidden = true;
+      return $$('[name]', form).filter(f => (f.type !== 'radio' || f.checked) && f.value.trim()).map(f => {
+        const l = f.type === 'radio' ? $('legend', f.closest('fieldset')) : $('label[for="' + f.id + '"]', form);
+        return (l ? l.textContent.replace('*', '').trim() : f.name) + ': ' + f.value.trim();
+      }).join('\n');
+    };
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const body = collect(); if (!body) return;
+      const via = e.submitter && e.submitter.value === 'whatsapp' ? 'wa' : 'mail';
+      const subject = form.dataset.subject || 'طلب عرض سعر';
+      const href = via === 'wa' ? 'https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent(subject + '\n' + body)
+        : 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      const a = Object.assign(document.createElement('a'), { href });
+      if (via === 'wa') { a.target = '_blank'; a.rel = 'noopener'; }
+      document.body.append(a); a.click(); a.remove();
+      say(via === 'wa' ? 'فُتحت محادثة واتساب بتفاصيل طلبك' : 'فُتح تطبيق البريد برسالة جاهزة، اضغط إرسال لإتمام الطلب');
+      fire('inquiry', via);
+    });
+    $$('input,select,textarea', form).forEach(f => f.addEventListener('input', () => { if (f.value.trim()) f.removeAttribute('aria-invalid'); }));
+  });
+
+  if (!home) return;
+
+  /* ---------- homepage map ---------- */
   const map = $('#map'), tip = $('#tip'), line = $('#tipLine'), pins = $$('.op-pin', map);
   const small = matchMedia('(max-width: 640px)');
   const slot = Object.assign(document.createElement('div'), { className: 'tip-slot' });
@@ -186,6 +257,7 @@
     line.style.left = x / map.clientWidth * 100 + '%'; line.style.top = (top + h) / map.clientHeight * 100 + '%';
     line.style.height = Math.max(0, y - top - h - 8) / map.clientHeight * 100 + '%';
   };
+  const chips = $$('.chip-count');
   const show = p => {
     if (AR.pin === p) return;
     AR.pin = p; pins.forEach(q => q.classList.toggle('is-on', q === p));
@@ -196,7 +268,6 @@
     chips.forEach(c => { const on = c.dataset.name === p.dataset.name; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
     fire('pin', p);
   };
-  const chips = $$('.chip-count');
   chips.forEach(c => {
     c.dataset.name = $('span', c).textContent;
     c.tabIndex = 0; c.setAttribute('role', 'button');
