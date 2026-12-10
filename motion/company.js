@@ -174,14 +174,16 @@
   function process(q) {
     head($('.cp-process'));
     const list = $('.cp-steps'), steps = $$('.cp-step', list), n = steps.length;
-    const tl = gsap.timeline({ scrollTrigger: { trigger: list, start: q.desk ? 'top 78%' : 'top 82%', end: q.desk ? 'top 34%' : 'bottom 62%', scrub: .5 } });
-    tl.fromTo(list, { '--line': 0 }, { '--line': 1, ease: 'none', duration: 1 }, 0);
+    /* plays once, on its own, as soon as the row enters: every step is complete by the time the section is mid-screen */
+    const tl = gsap.timeline({ scrollTrigger: { trigger: list, start: q.desk ? 'top 78%' : 'top 85%', once: true } });
+    const total = q.desk ? 1.5 : 1.8;
+    tl.fromTo(list, { '--line': 0 }, { '--line': 1, ease: 'power1.inOut', duration: total }, 0);
     steps.forEach((s, i) => {
-      const at = i / (n - 1) * .92;
-      tl.fromTo($('.cp-step-n', s), { scale: .7, autoAlpha: .25 }, { scale: 1, autoAlpha: 1, duration: .1, ease: 'back.out(2)' }, at)
-        .fromTo([$('b', s), s.lastElementChild], { autoAlpha: .15, y: 14 }, { autoAlpha: 1, y: 0, duration: .12, stagger: .02 }, at + .02);
+      const at = i / (n - 1) * total * .85;
+      tl.fromTo($('.cp-step-n', s), { scale: .7, autoAlpha: .25 }, { scale: 1, autoAlpha: 1, duration: .4, ease: 'back.out(2)' }, at)
+        .fromTo([$('b', s), s.lastElementChild], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .45, stagger: .06, ease: OUT }, at + .05);
+      draw(tl, $('.cp-step-n svg', s), at + .05, .7);
     });
-    steps.forEach((s, i) => { const t = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 85%' } }); draw(t, $('.cp-step-n svg', s), .1 + (q.desk ? i * .12 : 0), .8); });
   }
 
   /* ================= QUALITY + SHIPPING ================= */

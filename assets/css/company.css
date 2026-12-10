@@ -76,6 +76,7 @@ body{--accent-14:color-mix(in srgb,var(--accent) 14%,transparent);--accent-24:co
 .cp-prod{display:flex;flex-direction:column;background:var(--base);border-radius:20px;overflow:hidden;color:var(--ivory)}
 .cp-prod-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#050505}
 .cp-prod-img img{width:100%;height:100%;object-fit:cover}
+body[data-company="charcoal"] .cp-prod-img::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,var(--base-0),var(--base));pointer-events:none}
 .cp-prod-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:28px 28px 30px;flex:1}
 .cp-prod-n{font-size:13px;font-weight:600;letter-spacing:1px;color:var(--accent)}
 .cp-prod h3{font-size:24px;line-height:36px;font-weight:700;color:var(--ivory)}

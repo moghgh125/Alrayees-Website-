@@ -17,7 +17,7 @@
     { k: 'amtech', ar: 'أمتك للأسنان', accent: '#5FD3C3', page: 'amtech.html' },
     { k: 'leadwell', ar: 'ليدويل', accent: '#7FB2FF', page: 'leadwell.html' },
     { k: 'mazhar', ar: 'مؤسسة مظهر الريس', accent: '#8FD3A8', page: 'mazhar.html' },
-    { k: 'rays', ar: 'رايز للسجّاد', accent: '#E3B77A', page: 'rays.html' },
+    { k: 'rays', ar: 'الريس للسجّاد', accent: '#E3B77A', page: 'rays.html' },
   ];
   const AR = window.AR = { $, $$, fire, mobile, stack: null, scrollTo: scrollY_, COMPANIES, go: () => {}, mark: () => {} };
   root.classList.add('js-on');

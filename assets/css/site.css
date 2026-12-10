@@ -87,6 +87,7 @@ img{display:block;max-width:100%}
   background-image:linear-gradient(90deg,#C49328 0%,#F9DE67 35%,#E9C580 65%,#C49328 100%);unicode-bidi:isolate}
 .stat-l{font-size:18px;line-height:28px;font-weight:600;color:var(--ivory)}
 .stat-c{font-size:14px;line-height:22px;color:rgba(220,224,228,.65)}
+.stat-c .eu{white-space:nowrap}.stat-c .eu-flag{display:inline-block;vertical-align:-2px;margin-inline-end:6px;border-radius:2px}
 
 /* ================= COMPANIES ================= */
 .companies{background:var(--sand);color:var(--navy-800)}
