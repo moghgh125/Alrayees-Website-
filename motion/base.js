@@ -11,13 +11,14 @@
   const home = !!$('#cards');
 
   /* the six group companies; `page` is set once a company has its own page */
+  const EN = document.documentElement.lang === 'en', t = (ar, en) => EN ? en : ar;
   const COMPANIES = [
-    { k: 'charcoal', ar: 'فحم الريس', accent: '#F08A4B', page: 'charcoal.html' },
-    { k: 'dana', ar: 'دانا روز', accent: '#E7A9B0', page: 'dana.html' },
-    { k: 'amtech', ar: 'أمتك للأسنان', accent: '#5FD3C3', page: 'amtech.html' },
-    { k: 'leadwell', ar: 'ليدويل', accent: '#7FB2FF', page: 'leadwell.html' },
-    { k: 'mazhar', ar: 'مؤسسة مظهر الريس', accent: '#8FD3A8', page: 'mazhar.html' },
-    { k: 'rays', ar: 'الريس للسجّاد', accent: '#E3B77A', page: 'rays.html' },
+    { k: 'charcoal', ar: t('فحم الريس', 'Al Rayees Charcoal'), accent: '#F08A4B', page: 'charcoal.html' },
+    { k: 'dana', ar: t('دانا روز', 'Dana Roz'), accent: '#E7A9B0', page: 'dana.html' },
+    { k: 'amtech', ar: t('أمتك للأسنان', 'Amtech Dental'), accent: '#5FD3C3', page: 'amtech.html' },
+    { k: 'leadwell', ar: t('ليدويل', 'Leadwell'), accent: '#7FB2FF', page: 'leadwell.html' },
+    { k: 'mazhar', ar: t('مؤسسة مظهر الريس', 'Mazhar Al Rayees'), accent: '#8FD3A8', page: 'mazhar.html' },
+    { k: 'rays', ar: t('الريس للسجّاد', 'Al Rayees Carpet'), accent: '#E3B77A', page: 'rays.html' },
   ];
   const AR = window.AR = { $, $$, fire, mobile, stack: null, scrollTo: scrollY_, COMPANIES, go: () => {}, mark: () => {} };
   root.classList.add('js-on');
@@ -28,9 +29,9 @@
   document.body.append(toast);
   let toastT;
   const say = AR.say = msg => { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('is-on'), 2600); };
-  const soon = a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); say('هذه الصفحة ليست جزءاً من النموذج بعد'); });
-  $$('.about-actions a, .lang, .f-legal a:not(.to-top), [data-soon]').forEach(soon);
-  $$('.f-link').filter(a => /الملف التعريفي|الأخبار/.test(a.textContent)).forEach(soon);
+  const soon = a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); say(t('هذه الصفحة ليست جزءاً من النموذج بعد', 'This page is not part of the prototype yet')); });
+  $$('.about-actions a, .f-legal a:not(.to-top):not(.en), [data-soon]').forEach(soon);
+  $$('.f-link').filter(a => /الملف التعريفي|الأخبار|Company profile|News/.test(a.textContent)).forEach(soon);
   /* company buttons and footer links open the company's page when it exists */
   $$('.co-cta').forEach((a, i) => { const c = COMPANIES[i]; if (c && c.page) a.href = c.page; else soon(a); });
   $$('.f-link[href*="#co-"]').forEach(a => { const c = COMPANIES.find(x => a.getAttribute('href').endsWith('#co-' + x.k)); if (c && c.page) a.href = c.page; });
@@ -56,7 +57,7 @@
 
   /* ---------- menu ---------- */
   const nav = $('#nav'), menuBtn = $('#menuBtn'), panel = $('#menuPanel');
-  const setMenu = o => { panel.classList.toggle('is-open', o); nav.classList.toggle('menu-open', o); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? 'إغلاق القائمة' : 'فتح القائمة'); };
+  const setMenu = o => { panel.classList.toggle('is-open', o); nav.classList.toggle('menu-open', o); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? t('إغلاق القائمة', 'Close menu') : t('فتح القائمة', 'Open menu')); };
   menuBtn.addEventListener('click', () => setMenu(!panel.classList.contains('is-open')));
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (panel.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } closeDD(); } });
   mobile.addEventListener('change', () => setMenu(false));
@@ -75,14 +76,14 @@
       $('#carCount').textContent = '0' + (i + 1) + ' / 06';
       if (seen++ && tabsEl.scrollWidth > tabsEl.clientWidth + 2) {
         const a = tabs[i].getBoundingClientRect(), b = tabsEl.getBoundingClientRect();
-        tabsEl.scrollTo({ left: Math.min(0, tabsEl.scrollLeft + (a.left + a.right) / 2 - (b.left + b.right) / 2), behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+        tabsEl.scrollTo({ left: (EN ? Math.max : Math.min)(0, tabsEl.scrollLeft + (a.left + a.right) / 2 - (b.left + b.right) / 2), behavior: reduceMQ.matches ? 'auto' : 'smooth' });
       }
       fire('company', i);
     };
     const go = i => {
       if (mobile.matches) {
         const pad = parseFloat(getComputedStyle(cards).paddingRight);
-        const dx = slots[i].getBoundingClientRect().right - cards.getBoundingClientRect().right + pad;
+        const dx = EN ? slots[i].getBoundingClientRect().left - cards.getBoundingClientRect().left - pad : slots[i].getBoundingClientRect().right - cards.getBoundingClientRect().right + pad;
         cards.scrollTo({ left: cards.scrollLeft + dx, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
         const r = cards.getBoundingClientRect();
         if (r.top > innerHeight * .8 || r.bottom < 120) scrollY_(r.top + scrollY - 90);
@@ -97,7 +98,7 @@
     AR.go = go; AR.mark = mark;
     slots.forEach((_, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', 'الشركة ' + (i + 1)); b.onclick = () => go(i);
+      b.type = 'button'; b.setAttribute('aria-label', t('الشركة ', 'Company ') + (i + 1)); b.onclick = () => go(i);
       dots.append(b);
     });
     dots.parentElement.removeAttribute('aria-hidden');
@@ -105,7 +106,7 @@
       t.setAttribute('role', 'tab');
       t.addEventListener('click', () => { go(i); if (!AR.stack && !mobile.matches) mark(i); });
       t.addEventListener('keydown', e => {
-        const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return;
+        const d = { ArrowLeft: EN ? -1 : 1, ArrowRight: EN ? 1 : -1 }[e.key]; if (!d) return;
         e.preventDefault(); const n = (i + d + 6) % 6; tabs[n].focus({ preventScroll: true }); tabs[n].click();
       });
     });
@@ -114,9 +115,9 @@
       if (!mobile.matches || raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const c = cards.getBoundingClientRect(), m = c.right - parseFloat(getComputedStyle(cards).paddingRight);
+        const c = cards.getBoundingClientRect(), pad = parseFloat(getComputedStyle(cards).paddingRight), m = EN ? c.left + pad : c.right - pad;
         const atEnd = Math.abs(cards.scrollLeft) + cards.clientWidth >= cards.scrollWidth - 4;
-        const d = slots.map(s => Math.abs(s.getBoundingClientRect().right - m));
+        const d = slots.map(s => Math.abs(s.getBoundingClientRect()[EN ? 'left' : 'right'] - m));
         mark(atEnd ? 5 : d.indexOf(Math.min(...d)));
         fire('swipe');
       });
@@ -219,7 +220,7 @@
       const bad = $$('[required]', form).filter(f => !f.value.trim());
       $$('[aria-invalid]', form).forEach(f => f.removeAttribute('aria-invalid'));
       bad.forEach(f => f.setAttribute('aria-invalid', 'true'));
-      if (bad.length) { err.textContent = 'يرجى تعبئة: ' + bad.map(f => $('label[for="' + f.id + '"]', form).textContent.replace('*', '').trim()).join('، '); err.hidden = false; bad[0].focus(); return null; }
+      if (bad.length) { err.textContent = t('يرجى تعبئة: ', 'Please fill in: ') + bad.map(f => $('label[for="' + f.id + '"]', form).textContent.replace('*', '').trim()).join(t('، ', ', ')); err.hidden = false; bad[0].focus(); return null; }
       err.hidden = true;
       return $$('[name]', form).filter(f => (f.type !== 'radio' || f.checked) && f.value.trim()).map(f => {
         const l = f.type === 'radio' ? $('legend', f.closest('fieldset')) : $('label[for="' + f.id + '"]', form);
@@ -230,13 +231,13 @@
       e.preventDefault();
       const body = collect(); if (!body) return;
       const via = e.submitter && e.submitter.value === 'whatsapp' ? 'wa' : 'mail';
-      const subject = form.dataset.subject || 'طلب عرض سعر';
+      const subject = form.dataset.subject || t('طلب عرض سعر', 'Quote request');
       const href = via === 'wa' ? 'https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent(subject + '\n' + body)
         : 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       const a = Object.assign(document.createElement('a'), { href });
       if (via === 'wa') { a.target = '_blank'; a.rel = 'noopener'; }
       document.body.append(a); a.click(); a.remove();
-      say(via === 'wa' ? 'فُتحت محادثة واتساب بتفاصيل طلبك' : 'فُتح تطبيق البريد برسالة جاهزة، اضغط إرسال لإتمام الطلب');
+      say(via === 'wa' ? t('فُتحت محادثة واتساب بتفاصيل طلبك', 'A WhatsApp chat has opened with your request details') : t('فُتح تطبيق البريد برسالة جاهزة، اضغط إرسال لإتمام الطلب', 'Your email app has opened with a ready message. Press send to complete the request'));
       fire('inquiry', via);
     });
     $$('input,select,textarea', form).forEach(f => f.addEventListener('input', () => { if (f.value.trim()) f.removeAttribute('aria-invalid'); }));

@@ -224,7 +224,7 @@
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(slots.indexOf(e.target)); }), { threshold: .18 });
       slots.forEach(s => io.observe(s));
       /* swipe: photos drift slightly against the finger */
-      const drift = () => { const c = cardsEl.getBoundingClientRect(); cards.forEach(k => { const r = k.getBoundingClientRect(), d = (r.right - c.right + parseFloat(getComputedStyle(cardsEl).paddingRight)) / c.width; $('.co-photo', k).style.setProperty('--k', (1 + Math.min(1, Math.abs(d)) * .08).toFixed(3)); }); };
+      const drift = () => { const c = cardsEl.getBoundingClientRect(); cards.forEach(k => { const r = k.getBoundingClientRect(), pd = parseFloat(getComputedStyle(cardsEl).paddingRight), d = (document.documentElement.dir === 'ltr' ? -(r.left - c.left - pd) : r.right - c.right + pd) / c.width; $('.co-photo', k).style.setProperty('--k', (1 + Math.min(1, Math.abs(d)) * .08).toFixed(3)); }); };
       if (q.mob) document.addEventListener('ar:swipe', drift);
       undo.push(() => { io.disconnect(); document.removeEventListener('ar:swipe', drift); });
     }

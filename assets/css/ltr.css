@@ -1,0 +1,64 @@
+/* English (left-to-right) pages: mirrors every rule that was positioned by hand for Arabic.
+   Flex and grid layouts mirror on their own; only absolute positions, alignments and gradients are listed here. */
+
+/* the Arabic name already is the English name here, so the small Latin line is a duplicate */
+[dir="ltr"] .co-en,[dir="ltr"] .cp-en{display:none}
+[dir="ltr"] #site,[dir="ltr"] .chips > *,[dir="ltr"] .map-label,[dir="ltr"] .tip{direction:ltr}
+
+/* ---------- homepage hero: picture mirrored, text on the left ---------- */
+[dir="ltr"] .hero-bg{left:auto;right:var(--x);scale:-1 1}
+[dir="ltr"] .hero-bg.mirror{left:auto;right:calc(var(--x) + 1834 * var(--s) - 1px);transform:none}
+[dir="ltr"] .hero-mark,[dir="ltr"] .hero-content{right:auto;left:calc(var(--gut-l) + 4px)}
+
+/* ---------- homepage sections ---------- */
+[dir="ltr"] .co-visual .co-index{left:auto;right:31.42px}
+[dir="ltr"] .media .frame{left:auto;right:10.959%}
+[dir="ltr"] .media .photo,[dir="ltr"] .media .tint{left:auto;right:0}
+[dir="ltr"] .lic{left:auto;right:45.205%;direction:ltr}
+[dir="ltr"] .chip-count{padding-left:14px;padding-right:8px}
+[dir="ltr"] .panel{background:linear-gradient(270deg,#164A99 0%,#0E2F61 100%)}
+[dir="ltr"] .panel-decor img{left:auto;right:40px}
+[dir="ltr"] .panel-decor .d1{left:auto;right:-111.4px}
+[dir="ltr"] .panel-decor .d2{left:auto;right:-61.4px}
+[dir="ltr"] .nav-bar{background:linear-gradient(90deg,#C49328,#F9DE67,#E9C580);transform-origin:0 50%}
+[dir="ltr"] .toast{direction:ltr}
+[dir="ltr"] .stat-rule{right:auto;left:-1px}
+[dir="ltr"] .stats-line{transform-origin:0 50%}
+[dir="ltr"] .m-on .highlight::before{right:auto;left:-3px}
+
+/* ---------- company pages ---------- */
+[dir="ltr"] .cp-visual{left:auto;right:0}
+[dir="ltr"] .cp-visual-shade{background:linear-gradient(90deg,var(--base) 0%,color-mix(in srgb,var(--base) 55%,transparent) 22%,transparent 55%),linear-gradient(0deg,color-mix(in srgb,var(--base) 85%,transparent) 0%,transparent 38%),linear-gradient(225deg,var(--accent-24) 0%,transparent 45%)}
+[dir="ltr"] .cp-index{left:auto;right:48px}
+[dir="ltr"] .cp-caption{left:auto;right:48px}
+[dir="ltr"] .cp-media-frame{left:auto;right:12%}
+[dir="ltr"] .cp-media-main{left:auto;right:0}
+[dir="ltr"] .cp-media-inset{right:auto;left:0}
+[dir="ltr"] .cp-media-cap{left:auto;right:16px;direction:ltr}
+[dir="ltr"] .cp-shape-tabs [role="tab"],[dir="ltr"] .cp-table caption,[dir="ltr"] .cp-table th,[dir="ltr"] .cp-table td[dir="ltr"],[dir="ltr"] .cp-ship dt{text-align:left}
+[dir="ltr"] .cp-table td:last-child,[dir="ltr"] .cp-table th:last-child{text-align:right}
+[dir="ltr"] .cp-steps::before{background:linear-gradient(90deg,var(--accent),var(--accent-24));transform-origin:0 50%}
+[dir="ltr"] .cp-step-n::after{left:auto;right:-6px}
+[dir="ltr"] .cp-inquiry::before{right:auto;left:-10%}
+[dir="ltr"] .fld select{background-position:calc(100% - 13px) 22px,calc(100% - 18px) 22px;padding-left:14px;padding-right:36px}
+
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  [dir="ltr"] .btn-acc:hover .ic,[dir="ltr"] .link-acc:hover .ic,[dir="ltr"] .btn-gold:hover .ic,[dir="ltr"] .btn-navy:hover .ic,[dir="ltr"] .co-cta:hover .ic{transform:translateX(6px)}
+}
+
+@media (max-width:1024px){
+  [dir="ltr"] .hero-bg{left:0;right:auto}
+  [dir="ltr"] .hero-mark,[dir="ltr"] .hero-content{left:auto;right:auto}
+  [dir="ltr"] .co-visual .co-index{left:auto;right:18px;transform-origin:100% 0}
+  [dir="ltr"] .cp-index{right:auto;left:var(--gut-l)}
+  [dir="ltr"] .cp-caption{left:auto;right:var(--gut-r)}
+  [dir="ltr"] .cp-steps::before{background:linear-gradient(180deg,var(--accent),var(--accent-24));transform-origin:50% 0;right:auto;left:31px}
+}
+@media (max-width:640px){
+  [dir="ltr"] .lic{left:auto;right:32%}
+}
+[dir="ltr"] .chips{justify-content:flex-start}
+[dir="ltr"] .stat{white-space:normal;padding:8px 28px}
+[dir="ltr"] .cp-shape-tabs small{display:none}
+[dir="ltr"] .co-count,[dir="ltr"] .cp-count{white-space:nowrap}
+[dir="ltr"] .cp-svc small{display:none}
